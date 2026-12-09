@@ -1,0 +1,22 @@
+/* ---------- content ---------- */
+const CATS={land:{zh:'地標',en:'Landmark',c:'#e8563f'},acad:{zh:'學院',en:'Academic',c:'#1c8a6b'},life:{zh:'生活',en:'Campus life',c:'#8a55c7'},view:{zh:'景觀',en:'Scenery',c:'#2f8fd0'}};
+const UI={
+ zh:{title:'國立中正大學',tag:'互動校園導覽 · 嘉義民雄',route:'推薦路線',routeEnd:'結束路線',list:'找地點',hint:'拖曳移動 · 滾輪縮放 · 右鍵拖曳旋轉 · 點建築看介紹',
+     walk:'走進校園',map:'回鳥瞰地圖',hintWalk:'點一下地面或建築，人偶會自己走過去 · 也可用 W A S D／方向鍵 · 上下拖曳可降到平視',hintTouch:'點一下地面或建築，人偶會自己走過去 · 左下搖桿可自己走 · 單指拖曳轉視角 · 兩指縮放',
+     going:n=>`正在前往「${n}」…`,nextStopGo:(n,a,b)=>`導覽第 ${a}／${b} 站：前往「${n}」`,autoOn:'自動前往下一站：開',autoOff:'自動前往下一站：關',voiceOn:'語音介紹：開',voiceOff:'語音介紹：關',noVoice:'此裝置無語音',speaking:'介紹中…',nextIn:'即將前往下一站…',done:'導覽完成',
+     guide:'鳳梨貓',follow:n=>`請跟我來，下一站是「${n}」`,here:n=>`我們到了，這裡是「${n}」`,bye:'導覽到這裡結束，謝謝您的參觀！',stopNo:(a,n)=>`第 ${a} 站，${n}。`,tourNote:'抵達每一站會自動介紹（可開語音），介紹完自動前往下一站，隨時可以暫停。',skip:'直接到達',go:'帶我走過去',searchPh:'輸入名稱，例如：圖書館、停車場、廁所',none:'找不到符合的地點，換個關鍵字試試。',tours:'選擇導覽路線',stops:n=>`${n} 站`,
+     wTitle:'歡迎來到國立中正大學',wSub:'第一次來嗎？選一種方式開始。',wTour:'跟著導覽走',wTourD:'馬上從校門出發走精華路線；其他路線按上方「推薦路線」',wWalk:'自己逛逛',wWalkD:'操控人偶在校園裡走動',wFind:'找地點',wFindD:'搜尋學院、停車場、廁所、運動場',wMap:'看鳥瞰地圖',wMapD:'拖曳、縮放，點建築看介紹',
+     tip1:'步行時點一下地面或建築，人偶會自己走過去，地上會出現橘色路線。',tip2:'也可以用鍵盤 W A S D、方向鍵，或手機左下角的搖桿自己走。',tip3:'右上角可以切換中文／English、按「A+」放大文字、按「？」再看一次這個說明。',wClose:'開始',
+     cats:{all:'全部',sport:'運動場地',park:'停車場',wc:'廁所',gatec:'校門',other:'其他設施'},near:n=>`查看「${n}」介紹`,
+     prev:'上一個',next:'下一個',prevStop:'上一站',nextStop:'下一站',finish:'完成導覽',stop:(a,b)=>`推薦路線 第 ${a} 站／共 ${b} 站`,fountain:'噴水池',
+     fail:'這個瀏覽器無法顯示 3D 地圖（需要 WebGL）。請改用新版 Chrome、Edge 或 Safari，並確認已連上網路。'},
+ en:{title:'National Chung Cheng University',tag:'Interactive campus tour · Minxiong, Chiayi',route:'Guided route',routeEnd:'End route',list:'Find a place',hint:'Drag to move · Scroll to zoom · Right-drag to rotate · Click a building',
+     walk:'Walk the campus',map:'Back to map',hintWalk:'Click the ground or a building and your character walks there · W A S D / arrows also work · Drag up or down to tilt, down to eye level',hintTouch:'Tap the ground or a building to walk there · Joystick to steer · Drag to look around · Pinch to zoom',
+     going:n=>`Walking to ${n}…`,nextStopGo:(n,a,b)=>`Tour stop ${a} of ${b}: walking to ${n}`,autoOn:'Auto-continue: on',autoOff:'Auto-continue: off',voiceOn:'Voice: on',voiceOff:'Voice: off',noVoice:'No voice on this device',speaking:'Introducing…',nextIn:'Moving on shortly…',done:'Tour complete',
+     guide:'Pineapple Cat',follow:n=>`Follow me. Next stop: ${n}`,here:n=>`Here we are: ${n}`,bye:'That is the end of the tour. Thank you for visiting!',stopNo:(a,n)=>`Stop ${a}: ${n}.`,tourNote:'Each stop is introduced automatically on arrival (voice optional), then the tour moves on by itself. You can pause at any time.',skip:'Jump there',go:'Walk me there',searchPh:'Type a name, e.g. library, parking, restroom',none:'No matching place. Try another word.',tours:'Choose a guided tour',stops:n=>`${n} stops`,
+     wTitle:'Welcome to National Chung Cheng University',wSub:'First time here? Pick a way to start.',wTour:'Take a guided tour',wTourD:'Start the highlights route from the gate right away; other routes are under “Guided route”',wWalk:'Explore on foot',wWalkD:'Walk your character around the campus',wFind:'Find a place',wFindD:'Search colleges, parking, restrooms, sports fields',wMap:'See the map',wMapD:'Drag, zoom and click buildings to read about them',
+     tip1:'On foot, click the ground or a building: your character walks there along an orange line.',tip2:'You can also walk with W A S D, the arrow keys, or the joystick at the bottom left on a phone.',tip3:'At the top right: switch 中文 / English, press “A+” for larger text, press “?” to see this guide again.',wClose:'Start',
+     cats:{all:'All',sport:'Sports',park:'Parking',wc:'Restrooms',gatec:'Gates',other:'Other facilities'},near:n=>`About ${n}`,
+     prev:'Previous',next:'Next',prevStop:'Previous stop',nextStop:'Next stop',finish:'Finish tour',stop:(a,b)=>`Guided route · Stop ${a} of ${b}`,fountain:'Fountain',
+     fail:'This browser cannot show the 3D map (WebGL is required). Please use a recent Chrome, Edge or Safari, and check your internet connection.'}
+};

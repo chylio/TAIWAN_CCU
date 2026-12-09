@@ -1,0 +1,21 @@
+// Activity Center: stepped blocks under a green space-frame canopy
+(function(){const g=G('act',Math.PI),BR='#bd8a76',GM='#c7d0d3',GM2='#e1e8ea',TEAL='#86c9b9',COL='#b9bcb9',{mass,parapet,green,ST}=brickKit(g,BR,1.6),F=1.6;let h;   // after the drone photo from the junction: low pink-brick wings, a glazed atrium under a folded metal roof, a big sloping teal glass entrance canopy, a pergola along the east wing and the tall plain hall to the west (local +z faces the road; faces for mass(): south, west, north, east)
+  h=mass(11,7.5,-9.5,2.2,2,'wpww');parapet(11,7.5,-9.5,h,2.2,'#b3ada2');for(let k=0;k<4;k++){const p=new T.Mesh(new T.BoxGeometry(2,.08,1.1),M('#39527e'));p.position.set(-13+k*2.4,h+.5,1.6);p.rotation.x=-.4;g.add(p);box(.08,.5,.08,'#8d9499',-13+k*2.4,h+.1,1.2,g)}
+  h=mass(9,7,8,2.5,2,'wpww');parapet(9,7,8,h,2.5,'#b3ada2');for(let i=0;i<3;i++)for(let k=0;k<4;k++){const p=new T.Mesh(new T.BoxGeometry(1.6,.08,1),M('#39527e'));p.position.set(5+k*1.9,h+.45,.6+i*1.7);p.rotation.x=-.4;g.add(p)}
+  box(17,.4,4.6,'#d9cfc0',.8,0,-5.7,g);for(let k=0;k<7;k++)[-3.9,-7.5].forEach(z=>{cyl(.2,.2,5.3,'#f1f1ee',-6.8+k*2.53,.4,z,g,10);box(.6,.2,.6,'#c9ccce',-6.8+k*2.53,5.5,z,g)});box(17.6,.3,5.6,'#8a96a1',.8,5.7,-5.7,g);for(let k=0;k<8;k++)box(1.7,.06,4.6,k%2?'#51688a':'#5c7396',-6.6+k*2.12,6,-5.7,g);box(17.6,.5,.2,'#e6e9ea',.8,5.2,-8.4,g);for(let i=0;i<3;i++)box(11-i*.6,.13,.5,'#cfc8bb',.8,.27-i*.13,-8.2-i*.5,g);box(16.5,3.2,.3,BR,.8,.4,-3.3,g);[-5,-1.6,1.8,5.2].forEach(x=>box(2,2,.1,'#35424b',x+.8,.6,-3.48,g));
+  h=mass(9.5,10,11.8,-2,4,'spsp');parapet(9.5,10,11.8,h,-2,'#a9a49a');box(3,.9,2.4,'#c9ccce',11,h+.1,-3,g);box(9.7,.5,.3,'#d8c9b8',11.8,h-1.2,3.02,g);[0,1,2,3,4].forEach(k=>box(.9,2.6,.1,'#2f3b44',8.6+k*1.5,.4,3.02,g));
+  // glazed atrium and its folded roof
+  box(6.4,5.6,9.4,'#5f8088',0,0,1.3,g);[-2.1,0,2.1].forEach(x=>box(.14,5.6,.14,'#e8eef0',x,0,6.02,g));[1.8,3.6].forEach(y=>box(6.4,.14,.14,'#e8eef0',0,y,6.02,g));
+  for(let k=0;k<7;k++){const x=-9+k*3;gable(3,1.5,9.6,k%2?GM:GM2,x,5.6,.6,g);box(.14,.14,9.8,'#f4f7f8',x,7.08,.6,g)}
+  box(21.2,.25,9.8,'#aeb6b9',0,5.4,.6,g);[[-10,5],[-5,5],[5,5],[10,5],[-10,-3.6],[10,-3.6]].forEach(p=>box(.3,5.4,.3,COL,p[0],0,p[1],g));
+  // sloping teal glass entrance canopy on tall columns
+  (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle=TEAL;x.fillRect(0,0,64,64);x.fillStyle='#a8ddd0';x.fillRect(3,3,58,58);x.strokeStyle='#eef7f4';x.lineWidth=3;x.strokeRect(1,1,62,62);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(7,5);
+    const c=new T.Mesh(new T.BoxGeometry(8.6,.16,6.6),[M(TEAL),M(TEAL),new T.MeshLambertMaterial({map:tx}),M('#6fae9f'),M(TEAL),M(TEAL)]);c.position.set(0,4.35,9);c.rotation.x=.3;c.castShadow=true;g.add(c);
+    [[-3.6,11.4,3.5],[3.6,11.4,3.5],[-3.6,7.2,4.8],[3.6,7.2,4.8]].forEach(p=>{cyl(.2,.2,p[2],COL,p[0],0,p[1],g,10);box(.6,.2,.6,'#9da3a0',p[0],0,p[1],g)})})();
+  for(let k=0;k<6;k++){box(.24,2.5,.24,COL,-14.5+k*2,0,7.6,g);box(.2,.2,1.8,COL,-14.5+k*2,2.5,6.8,g)}box(10.6,.2,.24,COL,-9.5,2.5,7.6,g);for(let k=0;k<11;k++)box(.12,.12,1.9,'#d5d8d6',-14.6+k,2.7,6.8,g);
+  [[9,7.4]].forEach(p=>{pyr(3.4,1.2,3.4,TEAL,p[0],2.7,p[1],g);[[-1.4,-1.4],[1.4,-1.4],[-1.4,1.4],[1.4,1.4]].forEach(q=>box(.2,2.7,.2,COL,p[0]+q[0],0,p[1]+q[1],g))});
+  // brick-paved forecourt towards the junction
+  (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#c98f7c';x.fillRect(0,0,64,64);x.fillStyle='rgba(110,50,35,.16)';for(let r=0;r<8;r++){x.fillRect(0,r*8+7,64,1);for(let k=0;k<4;k++)x.fillRect(k*16+(r%2?8:0),r*8,1,7)}x.fillStyle='#ddd4c6';x.fillRect(0,0,64,3);x.fillRect(0,0,3,64);
+    const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(8,2);const p=new T.Mesh(new T.PlaneGeometry(31,6.4),new T.MeshLambertMaterial({map:tx}));p.rotation.x=-Math.PI/2;p.position.set(-1.5,.075,9.4);p.receiveShadow=true;g.add(p)})();
+  for(let i=0;i<2;i++)box(7+i*.8,.1,.4,'#d8d2c4',0,.1-i*.05,6.5+i*.4,g);
+  [[-13,10.6],[13.5,10.8]].forEach(p=>{cyl(.2,.26,2.4,'#6b5138',p[0],0,p[1],g,7);const t=new T.Mesh(new T.IcosahedronGeometry(1.9,0),M('#5aa84e'));t.position.set(p[0],3.8,p[1]);t.castShadow=true;g.add(t)})})();

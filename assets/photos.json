@@ -1,0 +1,100 @@
+{
+ "list": {
+  "gate": true,
+  "dorm": true,
+  "aud": true,
+  "hum": true,
+  "eng": true,
+  "admin": true,
+  "common": true,
+  "soc": true,
+  "act": true,
+  "grad": true,
+  "guest": true,
+  "pav": true,
+  "qing": true,
+  "sci": true,
+  "mgmt": true,
+  "lib": true,
+  "lake": true,
+  "fac": true,
+  "gym": true,
+  "law": true,
+  "edu1": true,
+  "edu2": true
+ },
+ "files": {
+  "gate": [
+   "assets/photos/gate-1.jpg"
+  ],
+  "dorm": [
+   "assets/photos/dorm-1.jpg"
+  ],
+  "aud": [
+   "assets/photos/aud-1.jpg"
+  ],
+  "hum": [
+   "assets/photos/hum-1.jpg"
+  ],
+  "eng": [
+   "assets/photos/eng-1.jpg",
+   "assets/photos/eng-2.jpg"
+  ],
+  "admin": [
+   "assets/photos/admin-1.jpg",
+   "assets/photos/admin-2.jpg"
+  ],
+  "common": [
+   "assets/photos/common-1.jpg",
+   "assets/photos/common-2.jpg"
+  ],
+  "soc": [
+   "assets/photos/soc-1.jpg"
+  ],
+  "act": [
+   "assets/photos/act-1.jpg"
+  ],
+  "grad": [
+   "assets/photos/grad-1.jpg"
+  ],
+  "guest": [
+   "assets/photos/guest-1.jpg"
+  ],
+  "pav": [
+   "assets/photos/pav-1.jpg"
+  ],
+  "qing": [
+   "assets/photos/qing-1.jpg"
+  ],
+  "sci": [
+   "assets/photos/sci-1.jpg"
+  ],
+  "mgmt": [
+   "assets/photos/mgmt-1.jpg"
+  ],
+  "lib": [
+   "assets/photos/lib-1.jpg",
+   "assets/photos/lib-2.jpg",
+   "assets/photos/lib-3.jpg",
+   "assets/photos/lib-4.jpg"
+  ],
+  "lake": [
+   "assets/photos/lake-1.jpg"
+  ],
+  "fac": [
+   "assets/photos/fac-1.jpg"
+  ],
+  "gym": [
+   "assets/photos/gym-1.jpg"
+  ],
+  "law": [
+   "assets/photos/law-1.jpg"
+  ],
+  "edu1": [
+   "assets/photos/edu1-1.jpg"
+  ],
+  "edu2": [
+   "assets/photos/edu2-1.jpg"
+  ]
+ }
+}

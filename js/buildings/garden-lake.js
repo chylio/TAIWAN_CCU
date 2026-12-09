@@ -1,0 +1,14 @@
+// Qing Garden: lawn, pond and the stone sculpture
+(function(){const g=G('qing',0);disc(5.2,'#6fb347',0,.09,0,g);(()=>{const r=new T.Group();r.position.set(3.4,0,3);r.rotation.y=.75;r.scale.setScalar(1.45);g.add(r);const st=new T.MeshLambertMaterial({color:'#b9b6ae',flatShading:true});
+    [[0,.55,0,2.1,.95,1.2],[-1.2,.4,.15,1.1,.7,.9],[1.3,.35,-.1,.9,.6,.8]].forEach(q=>{const m=new T.Mesh(new T.DodecahedronGeometry(1,0),st);m.position.set(q[0],q[1],q[2]);m.scale.set(q[3],q[4],q[5]);m.rotation.set(q[0],q[0]*2+.4,.2);m.castShadow=m.receiveShadow=true;r.add(m)});
+    const cv=document.createElement('canvas');cv.width=256;cv.height=128;const c=cv.getContext('2d');c.font='bold 96px "Noto Serif TC","PMingLiU","Noto Sans TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#7a4a22';c.fillText('園',70,68);c.fillText('清',190,68);c.fillStyle='#c98a4a';c.fillText('園',66,64);c.fillText('清',186,64);
+    const t=new T.Mesh(new T.PlaneGeometry(2.3,1.15),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,alphaTest:.35}));const face=new T.Mesh(new T.BoxGeometry(2.7,1.45,.7),st);face.rotation.x=-.5;face.position.set(0,.85,.8);face.castShadow=true;r.add(face);t.position.set(0,0,.36);face.add(t);
+    [[-2.6,.5,1.6],[2.4,.45,1.3],[-1.9,.4,-1.4]].forEach(q=>{const b=new T.Mesh(new T.IcosahedronGeometry(.7,0),M('#7fb646'));b.position.set(q[0],q[1],q[2]);b.castShadow=true;r.add(b)})})();
+  box(.9,3,.9,'#5a5f60',.2,0,0,g);box(.9,3,.9,'#5a5f60',1.6,0,0,g);box(3.2,.5,1,'#5a5f60',.9,3,0,g);
+  const a=new T.Mesh(new T.TorusGeometry(1,.38,8,14,Math.PI),M('#4f5455'));a.position.set(.9,3.5,0);a.castShadow=true;g.add(a)})();
+// Lake: arched white bridge and black swans
+(function(){const g=G('lake',0);const a=new T.Mesh(new T.TorusGeometry(4.4,.5,8,24,Math.PI),M(WHITE));a.scale.set(1,.42,2.2);a.rotation.y=Math.PI/2;a.position.set(0,.1,0);a.castShadow=true;g.add(a);
+  [[-1.2,-4],[1.2,-4],[-1.2,4],[1.2,4]].forEach(p=>{cyl(.07,.07,1.6,'#3b4a5a',p[0],.3,p[1],g,6);const b=new T.Mesh(new T.SphereGeometry(.2,8,6),new T.MeshBasicMaterial({color:'#ffd766'}));b.position.set(p[0],2,p[1]);g.add(b)});
+  [[14,1],[16,2.6],[30,3],[68,-2],[71,0]].forEach((p,i)=>{const s=new T.Mesh(new T.SphereGeometry(.42,8,6),M(i<3?'#2b2f33':'#f4f4f0'));s.scale.set(1.5,.8,1);s.position.set(p[0],.35,p[1]);g.add(s);cyl(.1,.1,.6,i<3?'#2b2f33':'#f4f4f0',p[0]+.5,.4,p[1],g,6)})})();
+(function(){const a=W(1280,842),b=W(1280,912),zc=(a[1]+b[1])/2,len=b[1]-a[1],x0=a[0];[-1,1].forEach(sd=>{const x=x0+sd*4.55;box(.16,.28,len,'#d9d6cf',x,.75,zc,scene);box(.22,.2,len,'#b9b5aa',x,0,zc,scene);
+    for(let i=0;i<=10;i++){const z=a[1]+len*i/10;box(.2,.95,.2,'#d9d6cf',x,0,z,scene);if(i%2===0){cyl(.07,.09,3.4,'#cfd3d6',x+sd*.3,0,z,scene,6);const l=new T.Mesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:'#fff3c4'}));l.position.set(x+sd*.3,3.5,z);scene.add(l)}}});})();

@@ -1,0 +1,43 @@
+{
+ "css": [
+  "css/01-base.css",
+  "css/02-labels-topbar.css",
+  "css/03-controls-card-list.css",
+  "css/04-phone.css"
+ ],
+ "js": [
+  "data/ui-text.js",
+  "data/spots.js",
+  "data/facilities.js",
+  "data/tours.js",
+  "js/10-setup.js",
+  "js/20-ground-roads.js",
+  "js/21-sports-fields.js",
+  "js/buildings/00-helpers.js",
+  "js/buildings/admin.js",
+  "js/buildings/library.js",
+  "js/buildings/fountain.js",
+  "js/buildings/auditorium.js",
+  "js/buildings/common-classroom.js",
+  "js/buildings/humanities-social.js",
+  "js/buildings/management.js",
+  "js/buildings/engineering.js",
+  "js/buildings/science.js",
+  "js/buildings/law-education.js",
+  "js/buildings/activity-center.js",
+  "js/buildings/gym.js",
+  "js/buildings/dorms-guesthouse-housing.js",
+  "js/buildings/garden-lake.js",
+  "js/buildings/gate.js",
+  "js/buildings/background.js",
+  "js/30-west-campus.js",
+  "js/40-trees.js",
+  "js/41-ambient-sky.js",
+  "js/50-walk-navigation.js",
+  "js/51-people-guide-cat.js",
+  "js/60-camera-controls.js",
+  "js/61-labels.js",
+  "js/70-ui-tours.js",
+  "js/80-loop.js"
+ ]
+}

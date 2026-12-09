@@ -1,0 +1,28 @@
+// Gate: tall name pillar and stone gate posts either side of the boulevard
+(function(){const g=G('gate',0);(()=>{box(1.5,.3,6.2,'#f2c230',0,0,3.4,g);for(let k=0;k<6;k++)box(1.54,.31,.5,'#1d1d1f',0,0,.8+k*1.04,g);box(1.2,.34,5.8,'#6fba55',0,0,3.4,g);
+    const sh=new T.Mesh(new T.SphereGeometry(.8,10,8),M('#3f8f3a'));sh.scale.y=.85;sh.position.set(0,.95,5);sh.castShadow=true;g.add(sh);
+    cyl(.6,.6,1.5,'#2b3238',0,.3,1.6,g,20);cyl(.56,.56,.12,'#f29b2c',0,.3,1.6,g,20);cyl(.68,.68,.8,'#1d1d1f',0,1.8,1.6,g,20);cyl(.74,.74,.1,'#3a3a3e',0,2.6,1.6,g,20);
+    const cv=document.createElement('canvas');cv.width=256;cv.height=96;const c=cv.getContext('2d');c.fillStyle='#1d1d1f';c.fillRect(0,0,256,96);c.fillStyle='#e9c46a';c.textAlign='center';c.font='bold 34px "Noto Serif TC","PMingLiU","Noto Sans TC",serif';c.fillText('國立中正大學',128,40);c.font='italic 15px Georgia,serif';c.fillText('National Chung Cheng University',128,72);
+    const tm=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)});[1,-1].forEach(sd=>{const p=new T.Mesh(new T.PlaneGeometry(1.25,.47),tm);p.position.set(0,2.2,1.6+sd*.69);if(sd<0)p.rotation.y=Math.PI;g.add(p)});
+    box(.9,.14,.04,'#e8262c',0,1.62,2.25,g);[-1,1].forEach(sd=>{for(let k=0;k<4;k++)box(.45,.07,.07,k%2?'#ffffff':'#e8262c',sd*(.95+k*.45),1.05,1.6,g);box(.12,1,.12,'#f29b2c',sd*.72,.3,1.6,g)})})();const GS='#74787b';
+  // forecourt paving and the name pillar on its red granite base (east of the road)
+  const n0=g.children.length;box(6,.12,6,'#e0d2ba',7.6,0,1.2,g);box(2.7,1.5,2.7,'#a8554f',7.6,.1,1.2,g);box(1.9,7.6,1.9,'#f1ece0',7.6,1.6,1.2,g);
+  const cv=document.createElement('canvas');cv.width=128;cv.height=512;const x=cv.getContext('2d');x.fillStyle='#f6f2e8';x.fillRect(0,0,128,512);x.strokeStyle='rgba(120,100,60,.35)';x.lineWidth=3;x.strokeRect(8,8,112,496);
+  x.fillStyle='#a8842c';x.font='bold 74px "Noto Serif TC","Songti TC","PMingLiU","Noto Sans TC",serif';x.textAlign='center';x.textBaseline='middle';[...'國立中正大學'].forEach((ch,i)=>x.fillText(ch,64,52+i*82));
+  const tm=new T.MeshLambertMaterial({map:new T.CanvasTexture(cv)});[1,-1].forEach(sd=>{const p=new T.Mesh(new T.PlaneGeometry(1.5,6.4),tm);p.position.set(7.6,5.2,1.2+sd*.96);if(sd<0)p.rotation.y=Math.PI;g.add(p)});
+  const ring=new T.Mesh(new T.CylinderGeometry(1.55,1.55,.7,24),new T.MeshLambertMaterial({color:'#dfe4e8'}));ring.position.set(7.6,9.3,1.2);ring.castShadow=true;g.add(ring);
+  box(1.8,1.7,1.8,'#e3cfc4',7.6,9.2,1.2,g);box(2,.25,2,'#cfc8bb',7.6,10.9,1.2,g);cyl(.05,.05,1.8,'#9da2a6',7.6,11.1,1.2,g,6);
+  [1.9,8.75].forEach(y=>{const r=new T.Mesh(new T.CylinderGeometry(1.42,1.42,.3,20),M('#c0392f'));r.position.set(7.6,y,1.2);g.add(r)});g.children.slice(n0).forEach(o=>{o.position.x+=13.6;o.position.z+=10.6});
+  // after the drone photo from outside the gate: two three-storey grey stone gatehouses with flat caps and low wings, and colonnades of lantern pillars with balustrades sweeping forward in arcs on both sides, sandy forecourts, a sign board, and the whole mouth of the gate paved in asphalt round the island
+  [-4.6,4.6].forEach(tx=>{const sd=Math.sign(tx);box(3,6.2,3,GS,tx,0,1.5,g);[2,4].forEach(y=>box(3.08,.14,3.08,'#8d9194',tx,y,1.5,g));box(3.7,.34,3.7,'#9da2a6',tx,6.2,1.5,g);box(2.4,.8,2.4,GS,tx,6.54,1.5,g);box(3.2,.28,3.2,'#9da2a6',tx,7.34,1.5,g);
+    [1,3,5].forEach(wy=>{box(1,.75,.06,'#5f8fb0',tx,wy,3.02,g);box(.06,.75,1,'#5f8fb0',tx-sd*1.52,wy,1.5,g)});
+    box(4.5,2.8,3.1,GS,tx+sd*3.75,0,1.5,g);box(4.8,.26,3.4,'#9da2a6',tx+sd*3.75,2.8,1.5,g);box(1.1,1.9,.06,'#2f3940',tx+sd*3.2,0,3.07,g);box(1.3,.9,.06,'#5f8fb0',tx+sd*4.9,1.2,3.07,g)});
+  [-1,1].forEach(sd=>{const P=[];for(let i=0;i<7;i++){const t=i/6;P.push([sd*(11.4+16*t),1.5+12*Math.pow(t,1.5)])}
+    P.forEach((p,i)=>{box(.75,3.3,.75,'#c9c5bc',p[0],0,p[1],g);box(1,.2,1,'#aeaaa1',p[0],0,p[1],g);box(1,.5,1,'#aeaaa1',p[0],3.3,p[1],g);box(.62,.5,.62,'#f3f1ea',p[0],3.8,p[1],g);box(1.05,.2,1.05,'#aeaaa1',p[0],4.3,p[1],g);
+      if(i<6){const q=P[i+1],L=Math.hypot(q[0]-p[0],q[1]-p[1]),ry=-Math.atan2(q[1]-p[1],q[0]-p[0]),mx=(p[0]+q[0])/2,mz=(p[1]+q[1])/2;const w=box(L-.7,1.25,.3,'#bdb9b0',mx,.25,mz,g);w.rotation.y=ry;const r=box(L-.6,.16,.42,'#d6d2c9',mx,1.5,mz,g);r.rotation.y=ry;const b=box(L-.6,.25,.42,'#aeaaa1',mx,0,mz,g);b.rotation.y=ry}});
+    const sh=new T.Shape();[[6.2,3.2],...P.map(p=>[Math.abs(p[0]),p[1]]),[28,22.6],[13,22.6]].forEach((p,i)=>i?sh.lineTo(sd*p[0],-p[1]):sh.moveTo(sd*p[0],-p[1]));const ge=new T.ShapeGeometry(sh);ge.rotateX(-Math.PI/2);const m=new T.Mesh(ge,M('#e6dac2'));m.position.y=.012;m.receiveShadow=true;g.add(m);
+    cyl(.1,.13,6,'#e9ecee',sd*8.6,0,6.4,g,8);[-1,1].forEach(s2=>{const a=box(1.7,.1,.14,'#e9ecee',sd*8.6+s2*.8,6.25,6.4,g);a.rotation.z=-s2*.3;box(.5,.1,.24,'#fff6d0',sd*8.6+s2*1.7,6.5,6.4,g)})});
+  (()=>{const b=box(4.6,2.3,.2,'#4b5054',16.6,1.1,6.6,g);b.rotation.y=-.5;[-1.6,1.6].forEach(d=>{const p=box(.16,1.1,.16,'#6d7276',16.6+d*Math.cos(.5),0,6.6+d*Math.sin(.5),g)})})();
+  (()=>{const ap=new T.Mesh(new T.CircleGeometry(13.6,48),M(ROADC));ap.rotation.x=-Math.PI/2;ap.position.set(0,.078,16.2);g.add(ap);const r=new T.Mesh(new T.PlaneGeometry(27.2,8),M(ROADC));r.rotation.x=-Math.PI/2;r.position.set(0,.078,20.2);g.add(r);
+    for(let k=0;k<17;k++){const a=Math.PI*(.12+.76*k/16),m=new T.Mesh(new T.PlaneGeometry(.2,2.2),new T.MeshBasicMaterial({color:'#e9c23a'}));m.rotation.x=-Math.PI/2;m.rotation.z=-a+Math.PI/2+.5;m.position.set(Math.cos(a)*6.5,.1,16.2+Math.sin(a)*6.5);g.add(m)}
+    [5.35,7.65].forEach(rr=>{const m=new T.Mesh(new T.RingGeometry(rr,rr+.14,40,1,Math.PI*1.1,Math.PI*.8),new T.MeshBasicMaterial({color:'#e9c23a'}));m.rotation.x=-Math.PI/2;m.position.set(0,.1,16.2);g.add(m)})})()})();

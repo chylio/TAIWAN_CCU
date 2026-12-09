@@ -1,0 +1,25 @@
+/* phone layout: the four main actions sit in a bottom dock within thumb reach; map controls stack on the right edge; hints and status move to the top so nothing collides with the joystick and minimap */
+#dock{display:none}
+html,body{overscroll-behavior:none}button{touch-action:manipulation}
+@media (max-width:720px){
+  #top{flex-wrap:nowrap;align-items:center;gap:6px}
+  .brand h1{font-size:14px;white-space:nowrap}
+  .tools{flex-wrap:nowrap;gap:6px}
+  #dock{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px;position:fixed;left:0;right:0;bottom:0;padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(253,248,236,.97);box-shadow:0 -6px 20px rgba(20,40,50,.18);z-index:6}
+  #dock .pill{min-height:52px;padding:6px 4px;font-size:14px;justify-content:center;text-align:center;border-radius:14px;box-shadow:none;background:#efe6cf;line-height:1.25;white-space:normal}
+  #dock .pill.primary{background:var(--ccu);color:#fff}
+  #ctl{left:auto;right:10px;bottom:calc(82px + env(safe-area-inset-bottom));grid-template-columns:46px;gap:8px}
+  #ctl button{width:46px;height:46px;border-radius:14px}#ctl svg{width:21px;height:21px}
+  #ctl #home,#ctl #tilt{width:46px!important;grid-column:auto!important}
+  body.walk #ctl{display:grid;bottom:calc(192px + env(safe-area-inset-bottom))}body.walk #ctl #rl,body.walk #ctl #rr,body.walk #ctl #home,body.walk #ctl #tilt{display:none}
+  #joy{left:14px;bottom:calc(84px + env(safe-area-inset-bottom));width:132px;height:132px}
+  body.walk #mm{bottom:calc(82px + env(safe-area-inset-bottom))}
+  #near{bottom:calc(232px + env(safe-area-inset-bottom))}
+  #going{top:60px;bottom:auto}
+  #whint{top:60px;bottom:auto}
+  #hint{display:block;top:60px;bottom:auto;white-space:normal;text-align:center;max-width:calc(100% - 24px);width:max-content;font-size:12.5px;line-height:1.5;border-radius:16px}
+  .sheet,#list{top:58px;left:10px;right:10px;width:auto;max-width:none;z-index:7;max-height:calc(100% - 150px - env(safe-area-inset-bottom))}
+  #card{height:60%;z-index:8}
+  #close{width:44px;height:44px;font-size:20px}.x{min-width:40px;min-height:40px}
+  .lb{font-size:13px;padding:6px 11px 6px 5px}
+}
