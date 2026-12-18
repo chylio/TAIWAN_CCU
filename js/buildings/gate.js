@@ -1,10 +1,11 @@
 // Gate: tall name pillar and stone gate posts either side of the boulevard
+const gateArms=[];   // the two barrier arms beside the guard booth; they lift when someone walks up and drop again afterwards (see 80-loop.js)
 (function(){const g=G('gate',0);(()=>{box(1.5,.3,6.2,'#f2c230',0,0,3.4,g);for(let k=0;k<6;k++)box(1.54,.31,.5,'#1d1d1f',0,0,.8+k*1.04,g);box(1.2,.34,5.8,'#6fba55',0,0,3.4,g);
     const sh=new T.Mesh(new T.SphereGeometry(.8,10,8),M('#3f8f3a'));sh.scale.y=.85;sh.position.set(0,.95,5);sh.castShadow=true;g.add(sh);
     cyl(.6,.6,1.5,'#2b3238',0,.3,1.6,g,20);cyl(.56,.56,.12,'#f29b2c',0,.3,1.6,g,20);cyl(.68,.68,.8,'#1d1d1f',0,1.8,1.6,g,20);cyl(.74,.74,.1,'#3a3a3e',0,2.6,1.6,g,20);
     const cv=document.createElement('canvas');cv.width=256;cv.height=96;const c=cv.getContext('2d');c.fillStyle='#1d1d1f';c.fillRect(0,0,256,96);c.fillStyle='#e9c46a';c.textAlign='center';c.font='bold 34px "Noto Serif TC","PMingLiU","Noto Sans TC",serif';c.fillText('國立中正大學',128,40);c.font='italic 15px Georgia,serif';c.fillText('National Chung Cheng University',128,72);
     const tm=new T.MeshBasicMaterial({map:new T.CanvasTexture(cv)});[1,-1].forEach(sd=>{const p=new T.Mesh(new T.PlaneGeometry(1.25,.47),tm);p.position.set(0,2.2,1.6+sd*.69);if(sd<0)p.rotation.y=Math.PI;g.add(p)});
-    box(.9,.14,.04,'#e8262c',0,1.62,2.25,g);[-1,1].forEach(sd=>{for(let k=0;k<4;k++)box(.45,.07,.07,k%2?'#ffffff':'#e8262c',sd*(.95+k*.45),1.05,1.6,g);box(.12,1,.12,'#f29b2c',sd*.72,.3,1.6,g)})})();const GS='#74787b';
+    box(.9,.14,.04,'#e8262c',0,1.62,2.25,g);[-1,1].forEach(sd=>{const pv=new T.Group();pv.position.set(sd*.72,1.22,1.6);g.add(pv);for(let k=0;k<4;k++){const m=box(.45,.08,.08,k%2?'#ffffff':'#e8262c',sd*(.23+k*.45),-.04,0,pv);m.userData.noSolid=true}const cw=box(.22,.2,.16,'#3a3a3e',-sd*.1,-.1,0,pv);cw.userData.noSolid=true;gateArms.push({p:pv,sd,a:0});box(.14,1,.14,'#f29b2c',sd*.72,.3,1.6,g);box(.2,.12,.2,'#3a3a3e',sd*.72,1.3,1.6,g)})})();const GS='#74787b';
   // forecourt paving and the name pillar on its red granite base (east of the road)
   const n0=g.children.length;box(6,.12,6,'#e0d2ba',7.6,0,1.2,g);box(2.7,1.5,2.7,'#a8554f',7.6,.1,1.2,g);box(1.9,7.6,1.9,'#f1ece0',7.6,1.6,1.2,g);
   const cv=document.createElement('canvas');cv.width=128;cv.height=512;const x=cv.getContext('2d');x.fillStyle='#f6f2e8';x.fillRect(0,0,128,512);x.strokeStyle='rgba(120,100,60,.35)';x.lineWidth=3;x.strokeRect(8,8,112,496);

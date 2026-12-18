@@ -8,15 +8,19 @@ function openSpot(id,tele=true){stopSay();const s=SPOTS.find(s=>s.id===id);cur=i
 function closeCard(){stopSay();cur=null;$('card').classList.remove('open');setOffsets();ring.visible=false;SPOTS.forEach(t=>t.el.classList.remove('sel'))}
 function seq(){return routeOn&&ROUTE.includes(cur)?ROUTE:SPOTS.map(s=>s.id)}
 function step(d){const q=seq(),i=q.indexOf(cur)+d;if(i<0)return;if(i>=q.length){if(routeOn)endTour();closeCard();if(!walk)Object.assign(goal,HOME,{az:goal.az});return}visit(q[i])}
-function renderCard(){if(!cur)return;const s=SPOTS.find(s=>s.id===cur),u=UI[lang],ph=PHOTOS[s.id]||[];
+/* photos for a spot: while a tour with its own picture set is running (the photo walk), those come first, then the usual photos of the building */
+function tourPh(id){const k=routeOn&&TOURS[tourI].pk;return k?(PHOTOS[k+id]||[]):[]}
+function photosOf(id){return tourPh(id).concat(PHOTOS[id]||[])}
+function renderCard(){if(!cur)return;const s=SPOTS.find(s=>s.id===cur),u=UI[lang],ph=photosOf(s.id);if(gi>=ph.length)gi=0;
   $('card').style.setProperty('--cat',CATS[s.cat].c);$('ccat').textContent=CATS[s.cat][lang];$('ccat').style.background=CATS[s.cat].c;
   $('cname').textContent=s[lang];$('csub').textContent=lang==='zh'?s.en:s.zh;$('ctxt').textContent=lang==='zh'?s.tz:s.te;
+  {const nt=tourNote(s.id);let n=$('cnote');if(!n){n=document.createElement('div');n.id='cnote';$('ctxt').parentNode.insertBefore(n,$('ctxt'))}n.style.display=nt?'':'none';n.textContent=nt||''}
   const ri=ROUTE.indexOf(s.id);$('cstop').textContent=routeOn&&ri>=0?TOURS[tourI][lang]+' · '+(ri+1)+' / '+ROUTE.length:'';$('fgo').textContent=u.go;$('fgo').style.display=walk?'none':'';tourCtl();
   $('gimg').src=ph[gi]||'';$('gimg').alt=s[lang];const many=ph.length>1;$('gp').style.display=$('gn').style.display=$('gcount').style.display=many?'':'none';$('gcount').textContent=(gi+1)+' / '+ph.length;
-  const cap=s.id==='lib'&&gi>=2?u.fountain:'';$('gcap').textContent=cap;$('gcap').style.display=cap?'':'none';
+  const cap=gi<tourPh(s.id).length?(lang==='zh'?'《流星花園》取景對照':'Meteor Garden location match'):'';$('gcap').textContent=cap;$('gcap').style.display=cap?'':'none';
   const q=seq(),i=q.indexOf(s.id),r=routeOn&&ri>=0;$('fprev').textContent='‹ '+(r?u.prevStop:u.prev);$('fprev').disabled=i<=0;
   $('fnext').textContent=(r?(i===q.length-1?u.finish:u.nextStop):u.next)+' ›';$('fnext').disabled=!r&&i===q.length-1}
-bind('close',closeCard);bind('gp',()=>{const n=PHOTOS[cur].length;gi=(gi+n-1)%n;renderCard()});bind('gn',()=>{gi=(gi+1)%PHOTOS[cur].length;renderCard()});
+bind('close',closeCard);bind('gp',()=>{const n=photosOf(cur).length;gi=(gi+n-1)%n;renderCard()});bind('gn',()=>{gi=(gi+1)%photosOf(cur).length;renderCard()});
 bind('fprev',()=>step(-1));bind('fnext',()=>step(1));
 /* automatic introduction at each tour stop: optional voice, then moves on by itself */
 const synth=window.speechSynthesis||null;let autoOn=true,voiceOn=!!synth,sayTok=0,sayTimer=0;
@@ -31,8 +35,9 @@ function say(text,done){stopSay();const tok=sayTok,ms=Math.max(4000,Math.min(260
       parts.forEach((t,i)=>{const u=new SpeechSynthesisUtterance(t);u.lang=lang==='zh'?'zh-TW':'en-US';if(v)u.voice=v;
         u.onstart=()=>{if(tok!==sayTok||started)return;started=true;clearTimeout(sayTimer);sayTimer=setTimeout(fin,ms*1.7+4000);b.style.transition=`width ${ms*1.15}ms linear`};   // voice is really playing: wait for it to finish (with a cap)
         if(i===parts.length-1)u.onend=()=>{if(started)fin()};synth.speak(u)})}catch(e){}},150)}
+function tourNote(id){const t=TOURS[tourI];return routeOn&&t.notes&&t.notes[id]?t.notes[id][lang]:''}
 function narrate(id){const s=SPOTS.find(s=>s.id===id),u=UI[lang],ri=ROUTE.indexOf(id);gsay(u.here(s[lang]));
-  say(u.stopNo(ri+1,s[lang])+(lang==='zh'?s.tz:s.te),()=>{if(!routeOn||cur!==id)return;const last=ri===ROUTE.length-1;
+  say(u.stopNo(ri+1,s[lang])+(tourNote(id)||(lang==='zh'?s.tz:s.te)),()=>{if(!routeOn||cur!==id)return;const last=ri===ROUTE.length-1;
     if(last){$('tState').textContent=u.done;gsay(u.bye);if(voiceOn)say(u.bye,()=>{$('tState').textContent=u.done});return}
     if(!autoOn){$('tState').textContent='';return}$('tState').textContent=u.nextIn;const tok=sayTok;sayTimer=setTimeout(()=>{if(tok===sayTok&&routeOn&&autoOn&&cur===id)step(1)},2200)})}
   /* state label set after say() because say() resets it */
@@ -57,7 +62,7 @@ bind('goSkip',()=>{const id=$('going').dataset.id;stopNav(false);teleport(SPOTS.
 const touch=matchMedia('(pointer:coarse)').matches;
 function walkText(){if(touch)$('hint').textContent=lang==='zh'?'單指拖曳移動 · 兩指縮放、旋轉 · 點兩下放大 · 點建築看介紹':'Drag to move · Pinch to zoom, twist to rotate · Double-tap to zoom in · Tap a building';$('metag').textContent=lang==='zh'?'你':'You';$('btnWalk').textContent=UI[lang][walk?'map':'walk'];$('whint').textContent=UI[lang][touch?'hintTouch':'hintWalk'];$('near').dataset.id=''}
 function toggleWalk(){walk=!walk;document.body.classList.toggle('walk',walk);clouds.visible=walk;el.style.cursor='grab';$('metag').textContent=lang==='zh'?'你':'You';
-  if(walk){$('whint').classList.remove('off');if(cur)teleport(SPOTS.find(s=>s.id===cur))}else{$('near').style.display='none';goal.x=view.x=Math.max(-232,Math.min(232,me.x));goal.z=view.z=Math.max(-193,Math.min(180,me.z));goal.dist=Math.max(goal.dist,200)}
+  if(walk){$('whint').classList.remove('off');if(cur)teleport(SPOTS.find(s=>s.id===cur))}else{camRestore();$('near').style.display='none';goal.x=view.x=Math.max(-232,Math.min(232,me.x));goal.z=view.z=Math.max(-193,Math.min(180,me.z));goal.dist=Math.max(goal.dist,200)}
   if(!walk){if(nav)stopNav(false);stopSay()}walkText();renderCard();resize()}
 bind('btnWalk',toggleWalk);bind('near',()=>{const id=$('near').dataset.spot;if(id)openSpot(id,false)});
 addEventListener('keydown',e=>{keys[e.code]=true;if(walk&&(e.code==='KeyE'||e.code==='Enter')&&!cur){const n=nearSpot();if(n){e.preventDefault();openSpot(n.id,false)}}});

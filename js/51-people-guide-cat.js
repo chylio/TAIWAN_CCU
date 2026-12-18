@@ -36,7 +36,7 @@ const cat=new T.Group(),ct={x:0,z:0,face:0,ph:0};(function(){const W_='#ffffff',
   [[.3,.35,-.36,.11],[.44,.42,-.5,.1],[.54,.56,-.56,.1]].forEach(p=>mk(S(p[3],8,8),W_,p[0],p[1],p[2]));mk(S(.11,8,8),OR,.58,.72,-.56);
   (()=>{const p=new T.Mesh(new T.CylinderGeometry(.045,.045,2.6,6),M('#e9ecee'));p.position.set(1.05,1.9,.1);cat.add(p);const sh=new T.Shape();sh.moveTo(0,0);sh.lineTo(1.1,-.33);sh.lineTo(0,-.66);const f=new T.Mesh(new T.ShapeGeometry(sh),new T.MeshBasicMaterial({color:'#ff8a1f',side:T.DoubleSide}));f.position.set(1.08,3.15,.1);cat.add(f)})();
   cat.scale.setScalar(.95);cat.visible=false;scene.add(cat)})();
-function guideStep(dt){const on=routeOn&&walk;guide.visible=false;cat.visible=on;$('gtag').style.display=on&&$('gtag').lastChild.textContent?'block':'none';if(!on)return;let tx,tz;
+function guideStep(dt){const on=routeOn&&walk;guide.visible=false;cat.visible=on;$('gtag').style.display=on&&$('gtag').lastChild.textContent&&(nav||performance.now()-gsayT<7000)?'block':'none';if(!on)return;let tx,tz;
   if(nav){let rem=5.5,px=me.x,pz=me.z;tx=px;tz=pz;for(let i=nav.i;i<nav.path.length;i++){const q=nav.path[i],d=Math.hypot(q[0]-px,q[1]-pz);if(d>=rem){tx=px+(q[0]-px)*rem/d;tz=pz+(q[1]-pz)*rem/d;rem=0;break}rem-=d;px=q[0];pz=q[1];tx=px;tz=pz}}
   else{const s=cur&&SPOTS.find(s=>s.id===cur);if(s){const d=Math.hypot(s.x-me.x,s.z-me.z)||1,ux=(s.x-me.x)/d,uz=(s.z-me.z)/d;tx=me.x+ux*3.2-uz*2.6;tz=me.z+uz*3.2+ux*2.6}else{tx=gd.x;tz=gd.z}}
   if(blocked(tx,tz)){tx=me.x+Math.cos(me.yaw)*2.2;tz=me.z-Math.sin(me.yaw)*2.2;if(blocked(tx,tz)){tx=me.x-Math.cos(me.yaw)*2.2;tz=me.z+Math.sin(me.yaw)*2.2}}   // never stand in water or inside a wall
@@ -47,7 +47,7 @@ function guideStep(dt){const on=routeOn&&walk;guide.visible=false;cat.visible=on
     if(ed>40){ct.x=cx;ct.z=cz}else if(ed>.05){const sp=Math.min(ed,14*dt);ct.x+=ex/ed*sp;ct.z+=ez/ed*sp;ct.face=Math.atan2(ex,ez);ct.ph+=dt*12}else{ct.face=gd.face;if(nav)ct.ph+=dt*12;else ct.ph=0}
     cat.position.set(ct.x,.05+(still?0:Math.abs(Math.sin(ct.ph))*.16),ct.z);cat.rotation.y=ct.face}const w=stage.clientWidth,h=stage.clientHeight;v3.set(gd.x,3.3,gd.z).project(cam);
   {const gw=$('gtag').offsetWidth/2+8,gx=Math.max(gw,Math.min(w-gw,(v3.x*.5+.5)*w)),gy=Math.max(120,(-v3.y*.5+.5)*h);$('gtag').style.transform=`translate(${Math.round(gx)}px,${Math.round(gy)}px) translate(-50%,-100%)`}if(v3.z>1)$('gtag').style.display='none'}
-function gsay(t){$('gtag').firstChild.textContent=UI[lang].guide;$('gtag').lastChild.textContent=t}
+let gsayT=0;function gsay(t){gsayT=performance.now();$('gtag').firstChild.textContent=UI[lang].guide;$('gtag').lastChild.textContent=t}
 const npcs=[];(function(){const sh=['#4f9be0','#e8563f','#63b36b','#f2c744','#8a55c7','#ffffff','#2f8f8a','#ff8fb1'],hr=['#2b2320','#5a3a22','#1f1f24','#7a5230','#3a2a20'];
   [3,3,15,15,15,7,7,7,7,4,4,4,8,8,8,5,6,6,9,10,11,13,13,12,16,16,15,3,8,4].forEach((ri,i)=>{const r=R[ri],L=[0];for(let k=1;k<r.pts.length;k++)L.push(L[k-1]+Math.hypot(r.pts[k][0]-r.pts[k-1][0],r.pts[k][1]-r.pts[k-1][1]));
     npcs.push({g:person(sh[i%8],hr[i%5],i%3?'#3b4a5a':'#7a6a58',i%5),pts:r.pts,L,t:(i*.173+.08)%1,dir:i%2?1:-1,sp:(1.5+i%3*.35)/L[L.length-1],off:(r.car?r.w/2+1.1:r.w*.27)*(i%2?1:-1),ph:i})})})();   // on roads people keep to the sidewalk strip

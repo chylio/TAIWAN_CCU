@@ -1,5 +1,5 @@
 // Fountain plaza with stone lantern pillars
-const fountain=new T.Group();const jets=[];(function(){const [x,z]=W(1280,578);fountain.position.set(x,0,z);scene.add(fountain);fountain.userData.spot='lib';pick.push(fountain);
+const fountain=new T.Group();const jets=[];(function(){const [x,z]=W(1280,578);fountain.position.set(x,0,z);scene.add(fountain);fountain.userData.spot='fount';groups.fount=fountain;{const s=SPOTS.find(s=>s.id==='fount');s.x=x;s.z=z}pick.push(fountain);
   // from the drone photo: brown brick paving, a wide shallow pool of still green water inside a low grey stone rim with a curved bench on its north side, a small ring of jets in the middle, tall stone lantern pillars in round stone planters, and hedged brick planters at the corners
   const cv=document.createElement('canvas');cv.width=cv.height=64;const c=cv.getContext('2d'),tones=['#a58a76','#b39a86','#9a806d','#ac927d'];for(let i=0;i<8;i++)for(let j=0;j<8;j++){c.fillStyle=tones[(i*3+j*5+((i>>1)+(j>>1))%2)%4];c.fillRect(i*8,j*8,8,8)}
   c.strokeStyle='rgba(70,45,30,.22)';for(let i=0;i<=64;i+=8){c.beginPath();c.moveTo(i,0);c.lineTo(i,64);c.moveTo(0,i);c.lineTo(64,i);c.stroke()}

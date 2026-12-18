@@ -1,3 +1,4 @@
+const TREES=[];   // every tree crown, so the walking camera can hide the ones that block the view (see camClear in 50-walk-navigation.js)
 /* ---------- trees ---------- */
 (function(){let s=20261114;const rnd=()=>(s=(s*1664525+1013904223)>>>0)/4294967296;
   const inPoly=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
@@ -29,6 +30,6 @@
   const o=new T.Object3D(),col=new T.Color(),greens=['#4f9f45','#5fb04e','#3f8f48','#6dbb52','#48a060'];let nc=0,nb=0;
   out.forEach((t,i)=>{o.rotation.set(0,t[3]*6,0);o.scale.setScalar(t[2]);o.position.set(t[0],.7*t[2],t[1]);o.updateMatrix();trunk.setMatrixAt(i,o.matrix);
     col.set(t[4]||greens[Math.floor(t[3]*5)%5]);
-    if(t[3]<.45){o.position.y=3.2*t[2];o.updateMatrix();cone.setMatrixAt(nc,o.matrix);cone.setColorAt(nc++,col)}
-    else{o.position.y=2.7*t[2];o.updateMatrix();ball.setMatrixAt(nb,o.matrix);ball.setColorAt(nb++,col)}});
+    if(t[3]<.45){o.position.y=3.2*t[2];o.updateMatrix();TREES.push({x:t[0],z:t[1],r:1.5*t[2],top:5.3*t[2],mesh:cone,i:nc,m:o.matrix.clone()});cone.setMatrixAt(nc,o.matrix);cone.setColorAt(nc++,col)}
+    else{o.position.y=2.7*t[2];o.updateMatrix();TREES.push({x:t[0],z:t[1],r:1.8*t[2],top:4.5*t[2],mesh:ball,i:nb,m:o.matrix.clone()});ball.setMatrixAt(nb,o.matrix);ball.setColorAt(nb++,col)}});
   cone.count=nc;ball.count=nb;[trunk,cone,ball].forEach(m=>{m.castShadow=true;scene.add(m)})})();

@@ -91,7 +91,7 @@ body.walk #mm.big{left:50%;top:50%;right:auto;bottom:auto;transform:translate(-5
 .wbox{background:var(--paper);border-radius:26px;padding:26px 26px 20px;width:560px;max-width:100%;box-shadow:0 20px 60px rgba(10,20,30,.4)}
 .wbox h2{font-family:var(--display);font-weight:400;font-size:27px;margin:0;color:var(--ccu);text-wrap:balance}
 .wsub{margin:6px 0 16px;color:var(--muted);font-size:15px}
-.wopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.wopts #wMap{grid-column:1/-1;min-height:0}
 .wopts button{text-align:left;background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:86px}
 .wopts button:hover,.wopts button:focus-visible{border-color:var(--ccu);background:#eef4fc}.wopts button:active{background:var(--ccu);border-color:var(--ccu);color:#fff}.wopts b{color:var(--ccu)}.wopts button:active b{color:#fff}
 .wopts b{display:block;font-family:var(--display);font-weight:400;font-size:19px}.wopts span{display:block;font-size:13px;line-height:1.5;margin-top:4px;opacity:.85}
@@ -114,3 +114,7 @@ body.big #gtag{font-size:15.5px}body.big #tourctl button,body.big #tState{font-s
 .x{width:36px;height:36px;border-radius:50%;background:#efe6cf;font-size:16px;display:grid;place-items:center;flex:none}.x:hover{background:#e3d7b8}
 #list .x{width:36px;display:grid;padding:0;border-radius:50%}.wbox{position:relative}#wX{position:absolute;right:14px;top:14px}.wbox h2{padding-right:44px}
 #fail{position:fixed;inset:0;display:none;place-items:center;padding:24px;text-align:center;background:var(--paper);font-size:16px;line-height:1.7}
+
+/* tour-specific note on the detail card (used by the photo walk): shown above the usual introduction */
+#cnote{background:#fff3df;border-left:4px solid #f29b2c;border-radius:10px;padding:10px 13px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;white-space:pre-line;color:#4a3a22}
+#cnote::first-line{font-weight:700;color:#b4530a}

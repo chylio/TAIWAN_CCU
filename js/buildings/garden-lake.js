@@ -7,8 +7,8 @@
   box(.9,3,.9,'#5a5f60',.2,0,0,g);box(.9,3,.9,'#5a5f60',1.6,0,0,g);box(3.2,.5,1,'#5a5f60',.9,3,0,g);
   const a=new T.Mesh(new T.TorusGeometry(1,.38,8,14,Math.PI),M('#4f5455'));a.position.set(.9,3.5,0);a.castShadow=true;g.add(a)})();
 // Lake: arched white bridge and black swans
-(function(){const g=G('lake',0);const a=new T.Mesh(new T.TorusGeometry(4.4,.5,8,24,Math.PI),M(WHITE));a.scale.set(1,.42,2.2);a.rotation.y=Math.PI/2;a.position.set(0,.1,0);a.castShadow=true;g.add(a);
+(function(){const g=G('lake',0);const a=new T.Mesh(new T.TorusGeometry(4.4,.5,8,24,Math.PI),M(WHITE));a.scale.set(1,.9,2.2);a.rotation.y=Math.PI/2;a.position.set(0,LAKE_Y,0);a.castShadow=true;g.add(a);
   [[-1.2,-4],[1.2,-4],[-1.2,4],[1.2,4]].forEach(p=>{cyl(.07,.07,1.6,'#3b4a5a',p[0],.3,p[1],g,6);const b=new T.Mesh(new T.SphereGeometry(.2,8,6),new T.MeshBasicMaterial({color:'#ffd766'}));b.position.set(p[0],2,p[1]);g.add(b)});
-  [[14,1],[16,2.6],[30,3],[68,-2],[71,0]].forEach((p,i)=>{const s=new T.Mesh(new T.SphereGeometry(.42,8,6),M(i<3?'#2b2f33':'#f4f4f0'));s.scale.set(1.5,.8,1);s.position.set(p[0],.35,p[1]);g.add(s);cyl(.1,.1,.6,i<3?'#2b2f33':'#f4f4f0',p[0]+.5,.4,p[1],g,6)})})();
+  [[14,1],[16,2.6],[30,3],[68,-2],[71,0]].forEach((p,i)=>{const s=new T.Mesh(new T.SphereGeometry(.42,8,6),M(i<3?'#2b2f33':'#f4f4f0'));s.scale.set(1.5,.8,1);s.position.set(p[0],LAKE_Y+.25,p[1]);g.add(s);cyl(.1,.1,.6,i<3?'#2b2f33':'#f4f4f0',p[0]+.5,LAKE_Y+.3,p[1],g,6)})})();
 (function(){const a=W(1280,842),b=W(1280,912),zc=(a[1]+b[1])/2,len=b[1]-a[1],x0=a[0];[-1,1].forEach(sd=>{const x=x0+sd*4.55;box(.16,.28,len,'#d9d6cf',x,.75,zc,scene);box(.22,.2,len,'#b9b5aa',x,0,zc,scene);
     for(let i=0;i<=10;i++){const z=a[1]+len*i/10;box(.2,.95,.2,'#d9d6cf',x,0,z,scene);if(i%2===0){cyl(.07,.09,3.4,'#cfd3d6',x+sd*.3,0,z,scene,6);const l=new T.Mesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:'#fff3c4'}));l.position.set(x+sd*.3,3.5,z);scene.add(l)}}});})();

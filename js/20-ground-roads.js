@@ -1,8 +1,13 @@
 /* ---------- ground ---------- */
+const LAKE1=[[1128,876],[1160,871],[1224,873],[1236,848],[1266,844],[1268,908],[1232,912],[1180,908],[1140,898]].map(p=>W(p[0],p[1]));
+const LAKE2=[[1294,848],[1346,846],[1402,858],[1422,876],[1388,892],[1330,904],[1294,900]].map(p=>W(p[0],p[1]));
+const LAKE_Y=-2.7;   // the lake surface lies below the ground, so the boulevard crosses it on a bridge with arches
+/* a flat polygon with the two lakes cut out of it */
+function flatHoled(pts,c,y){const s=new T.Shape();pts.forEach((p,i)=>i?s.lineTo(p[0],-p[1]):s.moveTo(p[0],-p[1]));[LAKE1,LAKE2].forEach(L=>{const h=new T.Path();L.forEach((p,i)=>i?h.lineTo(p[0],-p[1]):h.moveTo(p[0],-p[1]));s.holes.push(h)});const g=new T.ShapeGeometry(s,24);g.rotateX(-Math.PI/2);const m=new T.Mesh(g,M(c));m.position.y=y;m.receiveShadow=true;scene.add(m);return m}
 const CAMPUS=[[830,345],[700,380],[612,440],[602,505],[700,560],[652,660],[705,742],[830,772],[872,832],[958,902],[948,1012],[1280,1008],[1385,962],[1562,850],[1502,700],[1592,560],[1702,482],[1812,400],[1800,340],[1640,268],[1560,200],[1500,112],[1350,98],[1160,170],[1100,270]].map(p=>W(p[0],p[1]));
 const HILL=[[1105,290],[1170,185],[1350,112],[1490,128],[1548,210],[1620,280],[1440,385],[1120,385]].map(p=>W(p[0],p[1]));
-const base=new T.Mesh(suv(new T.PlaneGeometry(2400,2400),()=>[600,600]),M('#9ddb84'));base.rotation.x=-Math.PI/2;base.position.y=-.05;base.receiveShadow=true;scene.add(base);
-flat(CAMPUS,'#b3e69a',0);
+const base=flatHoled([[-1200,-1200],[1200,-1200],[1200,1200],[-1200,1200]],'#9ddb84',-.05);
+flatHoled(CAMPUS,'#b3e69a',0);
 flat(HILL,'#aee294',.02);
 flat([[1160,250],[1250,180],[1370,160],[1440,215],[1380,300],[1240,320]].map(p=>W(p[0],p[1])),'#d2f2b8',.03);
 flat([[1290,225],[1340,190],[1355,230],[1330,275],[1250,265]].map(p=>W(p[0],p[1])),'#6fb347',.04);
@@ -96,8 +101,6 @@ addRoad([[1516,536],[1516,411]],3);   // Chuang Xin Rd carried on north between 
   const zb=new T.InstancedMesh(new T.PlaneGeometry(.46,2.3),m,bars.length);bars.forEach((b,i)=>{o.position.set(b[0],.105,b[1]);o.rotation.set(-Math.PI/2,0,b[2]?Math.PI/2:0);o.updateMatrix();zb.setMatrixAt(i,o.matrix)});scene.add(zb)})();
 
 /* lake */
-const LAKE1=[[1128,874],[1160,864],[1226,866],[1234,846],[1266,844],[1268,908],[1232,912],[1180,908],[1140,898]].map(p=>W(p[0],p[1]));
-const LAKE2=[[1294,848],[1346,846],[1402,858],[1422,876],[1388,892],[1330,904],[1294,900]].map(p=>W(p[0],p[1]));
 /* shader water: layered waves, fresnel sky reflection, sun glints, like a Minecraft shader pack */
 const waterMat=new T.ShaderMaterial({transparent:true,uniforms:{t:{value:0},sunDir:{value:sun.position.clone().normalize()}},
  vertexShader:`#include <common>
@@ -122,5 +125,18 @@ uniform float t;uniform vec3 sunDir;varying vec3 vW;
   #include <tonemapping_fragment>
   #include <encodings_fragment>
  }`});
-flat(LAKE1.map(p=>[p[0]*1.0,p[1]]),'#e6d9b8',.07);flat(LAKE2,'#e6d9b8',.07);
-[LAKE1,LAKE2].forEach(L=>{const c=L.reduce((a,p)=>[a[0]+p[0]/L.length,a[1]+p[1]/L.length],[0,0]);flat(L.map(p=>[c[0]+(p[0]-c[0])*.9,c[1]+(p[1]-c[1])*.9]),waterMat,.1)});
+[LAKE1,LAKE2].forEach(L=>{flat(L,waterMat,LAKE_Y);
+  // stone-faced banks down to the water
+  const v=[],ix=[];L.forEach((p,i)=>{const q=L[(i+1)%L.length],k=v.length/3;v.push(p[0],0,p[1],q[0],0,q[1],q[0],LAKE_Y-.3,q[1],p[0],LAKE_Y-.3,p[1]);ix.push(k,k+1,k+2,k,k+2,k+3)});
+  const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(v,3));g.setIndex(ix);g.computeVertexNormals();const m=new T.Mesh(g,new T.MeshLambertMaterial({color:'#a9a493',side:T.DoubleSide}));scene.add(m);
+  const rim=L.map(p=>p);rim.push(L[0]);road(rim.map(p=>[p[0]/K*5+1210,p[1]/K*5+590]),.5,'#d8d2c2',.03)});
+(function(){for(let i=0;i<7;i++){const p=W(1209+i*3.6,871.6+i*.12);box(1.4,.75,.7,i%2?'#4c9a44':'#57a84c',p[0],0,p[1],scene);box(1.2,.3,.55,'#63b356',p[0],.7,p[1],scene)}})();   // clipped hedge on the north bank, in front of the photo spot
+/* the Chung-Cheng Boulevard bridge over Ningjing Lake, as in the photo: a stone face on each side with one broad arch and a row of small arches in the spandrels */
+(function(){const t=document.createElement('canvas');t.width=1024;t.height=128;const x=t.getContext('2d');x.fillStyle='#b9b2a2';x.fillRect(0,0,1024,128);x.fillStyle='rgba(0,0,0,.07)';for(let i=0;i<1024;i+=32)x.fillRect(i,0,1,128);x.fillStyle='#d2ccbd';x.fillRect(0,0,1024,10);x.fillStyle='rgba(0,0,0,.18)';x.fillRect(0,10,1024,3);
+  x.fillStyle='#2e3a40';x.beginPath();x.moveTo(170,128);x.quadraticCurveTo(512,-52,854,128);x.closePath();x.fill();x.fillStyle='#b9b2a2';x.beginPath();x.moveTo(170,128);x.quadraticCurveTo(512,-52,854,128);x.lineTo(820,128);x.quadraticCurveTo(512,-8,204,128);x.closePath();
+  x.fillStyle='#3a474e';x.beginPath();x.moveTo(204,128);x.quadraticCurveTo(512,-8,820,128);x.closePath();x.fill();
+  const small=(cx,w,h)=>{x.fillStyle='#34424a';x.beginPath();x.moveTo(cx-w/2,128);x.lineTo(cx-w/2,128-h+w/2);x.arc(cx,128-h+w/2,w/2,Math.PI,0);x.lineTo(cx+w/2,128);x.closePath();x.fill()};
+  [[40,44,92],[100,40,80],[156,34,62],[984,44,92],[924,40,80],[868,34,62]].forEach(q=>small(q[0],q[1],q[2]));
+  [[250,26,40],[300,26,52],[352,26,60],[672,26,60],[724,26,52],[774,26,40]].forEach(q=>{x.fillStyle='#34424a';x.beginPath();x.arc(q[0],128-q[2]-26,q[1]/2,Math.PI,0);x.lineTo(q[0]+q[1]/2,128-q[2]-8);x.lineTo(q[0]-q[1]/2,128-q[2]-8);x.closePath();x.fill()});
+  const tx=new T.CanvasTexture(t),mat=new T.MeshLambertMaterial({map:tx});
+  [[LAKE1[4],LAKE1[5],-1],[LAKE2[0],LAKE2[6],1]].forEach(([p,q,sd])=>{const len=Math.hypot(q[0]-p[0],q[1]-p[1]),m=new T.Mesh(new T.PlaneGeometry(len,-LAKE_Y+.1),mat);m.position.set((p[0]+q[0])/2+sd*.06,LAKE_Y/2+.02,(p[1]+q[1])/2);m.rotation.y=sd*Math.PI/2+Math.atan2(q[0]-p[0],q[1]-p[1])*0;scene.add(m)})})();
