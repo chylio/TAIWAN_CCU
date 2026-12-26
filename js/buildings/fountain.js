@@ -19,3 +19,14 @@ const fountain=new T.Group();const jets=[];(function(){const [x,z]=W(1280,578);f
   for(let i=0;i<12;i++){const a=(i+.5)/12*6.283;lantern(Math.cos(a)*6.4,Math.sin(a)*6.4,2.6+i%2*.4)}
   for(let k=0;k<4;k++)[-1,0,1].forEach(j=>{const a=Math.PI/4+k*Math.PI/2+j*.2,r=j?12.3:13;lantern(Math.cos(a)*r,Math.sin(a)*r,j?3.4:4.2)});
   [[12.2,-14.4],[12.6,15.6],[-8,-16.6],[-8,16.6]].forEach(P=>{const a=Math.atan2(P[1],P[0]),q=new T.Group();q.position.set(P[0],0,P[1]);q.rotation.y=-a+Math.PI/2;fountain.add(q);box(4,.4,2,'#a8604e',0,0,0,q);box(3.6,.5,1.6,'#3f8f48',0,.4,0,q);box(3.2,.25,1.2,'#57a84c',0,.85,0,q);[-1.5,1.5].forEach(x=>{box(.42,.75,.42,'#c9c5bc',x,0,-1.35,q);box(.56,.12,.56,'#aeaaa1',x,.75,-1.35,q)})})})();
+// University name wall on the steps between the fountain and the Library: a low wall of red granite panels with the six gold characters, grey rounded stone blocks at both ends; it faces the fountain
+(function(){const c=W(1220,578),g=new T.Group();g.position.set(c[0],.8,c[1]);   // at the top of the steps, clear of the fountain's lamp columns
+  box(1.6,.8,13,'#d9a892',0,-.8,0,g);scene.add(g);bgGroups.push(g);const L=8,H=1.75,TH=.7;
+  box(TH+.3,.5,L+.4,'#6f3a33',0,0,0,g);box(TH,H,L,'#9a4b40',0,.3,0,g);box(TH+.12,.14,L+.1,'#7c3a32',0,.3+H,0,g);
+  [-1,1].forEach(s=>{const e=box(1.5,1.05,1.7,'#b9b7b0',.1,0,s*(L/2+.75),g);const r=new T.Mesh(new T.CylinderGeometry(.85,.85,1.5,12,1,false,0,Math.PI),M('#c7c5be'));r.rotation.z=Math.PI/2;r.rotation.y=s>0?0:Math.PI;r.position.set(.1,.55,s*(L/2+1.5));g.add(r)});
+  const cv=document.createElement('canvas');cv.width=1536;cv.height=280;const x=cv.getContext('2d');
+  const ink=()=>{x.fillStyle='#9a4b40';x.fillRect(0,0,1536,280);for(let i=0;i<900;i++){x.fillStyle=i%2?'rgba(60,20,16,.10)':'rgba(255,220,200,.07)';x.fillRect(Math.random()*1536,Math.random()*280,3+Math.random()*5,2)}
+    x.fillStyle='rgba(50,18,14,.55)';for(let k=1;k<6;k++)x.fillRect(k*256-2,0,4,280);x.fillRect(0,0,1536,5);x.fillRect(0,275,1536,5);
+    x.font='900 150px "Noto Serif TC","PMingLiU","Songti TC","Noto Sans TC",serif';x.textAlign='center';x.textBaseline='middle';[...'學大正中立國'].forEach((ch,k)=>{x.fillStyle='rgba(60,25,10,.55)';x.fillText(ch,k*256+132,150);x.fillStyle='#e8b93c';x.fillText(ch,k*256+128,146)})};ink();
+  const tx=new T.CanvasTexture(cv);tx.anisotropy=8;const f=new T.Mesh(new T.PlaneGeometry(L,H),new T.MeshLambertMaterial({map:tx}));f.rotation.y=Math.PI/2;f.position.set(TH/2+.012,.3+H/2,0);g.add(f);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{ink();tx.needsUpdate=true})})();

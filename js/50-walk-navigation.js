@@ -33,7 +33,7 @@ const NAV=[],ADJ=[];
 (function(){const own=[],add=(pts,id)=>{let prev=-1;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));
       for(let k=i?1:0;k<=n;k++){NAV.push([a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n]);ADJ.push([]);own.push(id);const j=NAV.length-1;if(prev>=0){ADJ[j].push(prev);ADJ[prev].push(j)}prev=j}}};
   R.forEach((r,i)=>{if(i>1)add(i===3?r.pts.map(p=>[p[0]+1.7,p[1]]):r.pts,i)});
-  [[[1280,618],[1308,606],[1319,578],[1308,550],[1280,538]],[[1280,618],[1252,606],[1241,578],[1252,550],[1280,538]],[[1319,578],[1381,578],[1383,565],[1398,565]],[[1400,578],[1426,578]],[[1241,580],[1198,581]],[[1398,516],[1414,516]],
+  [[[1280,618],[1308,606],[1319,578],[1308,550],[1280,538]],[[1280,618],[1252,606],[1241,578],[1252,550],[1280,538]],[[1319,578],[1381,578],[1383,565],[1398,565]],[[1400,578],[1426,578]],[[1241,580],[1240,598],[1217,600],[1208,584],[1198,581]],[[1398,516],[1414,516]],
    [[1252,550],[1256,553]],[[1252,606],[1256,603]]].forEach((p,i)=>add(p.map(q=>W(q[0],q[1])),100+i));
   for(let i=0;i<NAV.length;i++)for(let j=i+1;j<NAV.length;j++)if(own[i]!==own[j]&&Math.hypot(NAV[i][0]-NAV[j][0],NAV[i][1]-NAV[j][1])<3.4){ADJ[i].push(j);ADJ[j].push(i)}})();
 function pathTo(ax,az,bx,bz){if(Math.hypot(bx-ax,bz-az)<14)return[[bx,bz]];const near=(x,z)=>{let b=0,bd=1e9;for(let i=0;i<NAV.length;i++){const d=(NAV[i][0]-x)**2+(NAV[i][1]-z)**2;if(d<bd){bd=d;b=i}}return b};
