@@ -3,6 +3,15 @@ const inPolyG=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){con
 const solids=[];scene.updateMatrixWorld(true);
 (function(){const b3=new T.Box3();[...pick,...bgGroups].forEach(g=>{if(g.userData.spot==='lake'&&g!==fountain)return;g.traverse(o=>{if(!o.isMesh||o.userData.noSolid)return;const ty=o.geometry.type;if(ty==='CircleGeometry'||ty==='PlaneGeometry')return;
     b3.setFromObject(o);if(b3.min.y>1.6||b3.max.y<.7)return;solids.push([b3.min.x,b3.max.x,b3.min.z,b3.max.z,g.userData.spot||'',b3.max.y])})})})();
+/* everything else that stands on the ground is solid too: monuments, statues, kiosks, signs, planters, parked cars, hedges, tree trunks.
+   Left out: flat things, things overhead, thin poles (under half a unit across) and very large ground pieces. */
+const SOLID0=solids.length;   // solids before this index come from the buildings
+(function(){const roots=new Set([...pick,...bgGroups]),b3=new T.Box3();scene.children.forEach(ch=>{if(roots.has(ch)||ch.userData.noSolid)return;ch.traverse(o=>{if(!o.isMesh||o.isInstancedMesh||o.userData.noSolid||!o.visible)return;const ty=o.geometry.type;if(ty==='CircleGeometry'||ty==='PlaneGeometry'||ty==='ShapeGeometry'||ty==='RingGeometry')return;
+    b3.setFromObject(o);const dx=b3.max.x-b3.min.x,dz=b3.max.z-b3.min.z;if(b3.min.y>1.6||b3.max.y<.7||dx>40||dz>40||(dx<.5&&dz<.5))return;solids.push([b3.min.x,b3.max.x,b3.min.z,b3.max.z,'',Math.min(b3.max.y,2.4)])})});
+  TREES.forEach(t=>solids.push([t.x-.3,t.x+.3,t.z-.3,t.z+.3,'',1.5]));
+  // nothing added here may stand in a road or path: drop any of these that would stop someone walking along one
+  const rp=[];R.forEach(r=>{const P=r.pts;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],ax=a.x??a[0],az=a.z??a[1],bx=b.x??b[0],bz=b.z??b[1],L=Math.hypot(bx-ax,bz-az)||1;for(let s=0;s<=L;s+=.8)rp.push([ax+(bx-ax)*s/L,az+(bz-az)*s/L])}});
+  const m=.95;for(let i=solids.length-1;i>=SOLID0;i--){const q=solids[i];if(rp.some(p=>p[0]>q[0]-m&&p[0]<q[1]+m&&p[1]>q[2]-m&&p[1]<q[3]+m))solids.splice(i,1)}})();
 /* is the straight line from the player to a spot blocked by another building? (keeps far labels from showing through walls) */
 function hiddenBy(s){const ax=me.x,az=me.z,dx=s.x-ax,dz=s.z-az;for(let i=0;i<solids.length;i++){const b=solids[i];if(b[4]===s.id||b[5]<2.5)continue;let t0=0,t1=.92;
     if(Math.abs(dx)<1e-6){if(ax<b[0]||ax>b[1])continue}else{let a=(b[0]-ax)/dx,c=(b[1]-ax)/dx;if(a>c){const q=a;a=c;c=q}t0=Math.max(t0,a);t1=Math.min(t1,c);if(t0>t1)continue}

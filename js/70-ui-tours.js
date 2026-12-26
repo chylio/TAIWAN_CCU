@@ -17,7 +17,7 @@ function renderCard(){if(!cur)return;const s=SPOTS.find(s=>s.id===cur),u=UI[lang
   {let d=$('cdept');if(!d){d=document.createElement('div');d.id='cdept';$('ctxt').parentNode.insertBefore(d,$('ctxt').nextSibling)}const t=lang==='zh'?s.dz:s.de;d.style.display=t?'':'none';d.textContent=t||''}
   {const nt=tourNote(s.id);let n=$('cnote');if(!n){n=document.createElement('div');n.id='cnote';$('ctxt').parentNode.insertBefore(n,$('ctxt'))}n.style.display=nt?'':'none';n.textContent=nt||''}
   const ri=ROUTE.indexOf(s.id);$('cstop').textContent=routeOn&&ri>=0?TOURS[tourI][lang]+' · '+(ri+1)+' / '+ROUTE.length:'';$('fgo').textContent=u.go;$('fgo').style.display=walk?'none':'';tourCtl();
-  $('gimg').src=ph[gi]||'';$('gimg').alt=s[lang];const many=ph.length>1;$('gp').style.display=$('gn').style.display=$('gcount').style.display=many?'':'none';$('gcount').textContent=(gi+1)+' / '+ph.length;
+  $('gimg').parentNode.style.display=ph.length?'':'none';$('gimg').src=ph[gi]||'';$('gimg').alt=s[lang];const many=ph.length>1;$('gp').style.display=$('gn').style.display=$('gcount').style.display=many?'':'none';$('gcount').textContent=(gi+1)+' / '+ph.length;
   const cap=gi<tourPh(s.id).length?(lang==='zh'?'《流星花園》取景對照':'Meteor Garden location match'):'';$('gcap').textContent=cap;$('gcap').style.display=cap?'':'none';
   const q=seq(),i=q.indexOf(s.id),r=routeOn&&ri>=0;$('fprev').textContent='‹ '+(r?u.prevStop:u.prev);$('fprev').disabled=i<=0;
   $('fnext').textContent=(r?(i===q.length-1?u.finish:u.nextStop):u.next)+' ›';$('fnext').disabled=!r&&i===q.length-1}
