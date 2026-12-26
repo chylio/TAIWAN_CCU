@@ -15,7 +15,7 @@ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptrs.set
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),a:Math.atan2(b.y-a.y,b.x-a.x)}}});
 el.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p){hover(e);return}
   const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);userTouched=true;
-  if(walk){if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);me.dist=Math.max(8,Math.min(45,me.dist*pinch.d/d));pinch.d=d;return}me.tDrag=performance.now();me.shot=null;me.yaw-=dx*.0045;me.pitch=Math.max(.2,Math.min(1.15,me.pitch+dy*.0025));return}
+  if(walk){if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);me.dist=Math.max(8,Math.min(45,me.dist*pinch.d/d));pinch.d=d;return}me.tDrag=performance.now();me.shot=null;me.yaw-=dx*.0045;me.pitch=Math.max(.08,Math.min(1.15,me.pitch+dy*.0025));return}
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),an=Math.atan2(b.y-a.y,b.x-a.x);goal.dist*=pinch.d/d;goal.az-=an-pinch.a;pinch={d,a:an}}
   else if(p.b===2||p.sh){goal.az-=dx*.006;goal.pol-=dy*.004}
   else{const k=goal.dist*.00125*(innerWidth<720?1.5:1),c=Math.cos(goal.az),s=Math.sin(goal.az);goal.x-=(dx*c+dy*s/Math.cos(goal.pol)*.8)*k;goal.z-=(-dx*s+dy*c/Math.cos(goal.pol)*.8)*k}

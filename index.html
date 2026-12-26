@@ -192,6 +192,8 @@ body.big #gtag{font-size:15.5px}body.big #tourctl button,body.big #tState{font-s
 /* tour-specific note on the detail card (used by the photo walk): shown above the usual introduction */
 #cnote{background:#fff3df;border-left:4px solid #f29b2c;border-radius:10px;padding:10px 13px;margin:10px 0 4px;font-size:14.5px;line-height:1.75;white-space:pre-line;color:#4a3a22}
 #cnote::first-line{font-weight:700;color:#b4530a}
+/* which departments and offices are in the building (shown under the introduction when a spot lists them) */
+#cdept{background:#e9f4ee;border-left:4px solid #1c8a6b;border-radius:10px;padding:9px 13px;margin:10px 0 4px;font-size:14.5px;line-height:1.7;color:#1f4a3b}
 /* phone layout: the four main actions sit in a bottom dock within thumb reach; map controls stack on the right edge; hints and status move to the top so nothing collides with the joystick and minimap */
 #dock{display:none}
 html,body{overscroll-behavior:none}button{touch-action:manipulation}
@@ -318,8 +320,8 @@ const SPOTS=[
  tz:'本校校徽係經民國七十八年十月十八日本校第一次校務會議決議採用台灣師範大學蘇茂生教授之作品。其圖案設計包括兩個部分，中心為「中正」二字之圖型，周圍五個鋼筆尖則分別代表了本校建校時的文理社工管五學院，並冀圖表現出五學院通力合作，以完成本校兼顧人文社會與科學技術、綜合大學的理想。校徽顯示的整體意義則是自強不息，直到永遠。',
  te:'The university emblem was adopted at the first University Council meeting on 18 October 1989, from a design by Professor Su Mao-Sheng of National Taiwan Normal University. It has two parts: at the centre, a figure formed from the characters 中正 (Chung Cheng); around it, five pen nibs standing for the five founding colleges of Humanities, Science, Social Sciences, Engineering and Management. Together they express the colleges working as one toward a comprehensive university that balances the humanities and social sciences with science and technology. As a whole, the emblem stands for striving without rest, always.'},
 {id:'lake',cat:'view',p:[1146,884],h:5,stand:[1206,868.5],look:[1267,886],shot:{from:[1192,871.5,2.6],to:[1267,872,-.4],fov:52},zh:'寧靜湖',en:'Ningjing Lake',
- tz:'中正大學寧靜湖在建築師的巧手放下，以一彎約20公尺寬的拱橋，畫出連接南北的美麗弧線，白天陽光照射，草坪、綠樹映著湖水，黑天鵝、綠頭鴨悠遊其中，令人看了心曠神怡。',
- te:'At Ningjing Lake (“Tranquil Lake”), the architect drew a graceful arc linking north and south with an arched bridge about 20 metres wide. In daylight the lawns and trees are mirrored in the water while black swans and mallards drift by, a view that puts the mind at ease.'},
+ tz:'中正大學寧靜湖在建築師的巧手放下，以一彎約20公尺寬的拱橋，畫出連接南北的美麗弧線，白天陽光照射，草坪、綠樹映著湖水，綠頭鴨悠遊其中，令人看了心曠神怡。',
+ te:'At Ningjing Lake (“Tranquil Lake”), the architect drew a graceful arc linking north and south with an arched bridge about 20 metres wide. In daylight the lawns and trees are mirrored in the water while mallards drift by, a view that puts the mind at ease.'},
 {id:'act',cat:'life',p:[1207,838],h:9,zh:'活動中心',en:'Activity Center',
  tz:'係一地上五層樓之建築，其室內採高低交錯變化設計，並將優美之景觀引入中庭，表現不俗；外形配合空間桁架的使用，展現活潑、高尚之風格。其內部規劃有演藝廳、階梯教室、美食街、餐廳、書局、閱覽室、舞蹈練習室及社團活動空間等。',
  te:'A five-storey building whose interior plays with staggered levels and draws the surrounding scenery into its atrium. Outside, a space-frame canopy gives it a lively, refined character. Inside are a performance hall, lecture theatres, a food court, restaurants, a bookstore, a reading room, a dance studio and rooms for student clubs.'},
@@ -329,16 +331,17 @@ const SPOTS=[
 {id:'soc',cat:'acad',p:[1334,763],h:10,zh:'社會科學院',en:'College of Social Sciences',
  tz:'係一地上五層建築物，其空間架構嚴謹而理性，加上雲牆設計，看似一座城堡，實體中的開放式中庭，利用陽台、平台、露台的交叉連接、連繫不同系所的教學空間，使不同系所的學生得以在嚴謹的空間中互相交流、互動，有如一社會之縮影。',
  te:'A five-storey building with a rigorous, rational layout; its “cloud wall” parapets make it look like a castle. Within the solid mass is an open courtyard where balconies, platforms and terraces cross and link the teaching spaces of different departments, so students meet and mingle inside a disciplined structure, like a society in miniature.'},
-{id:'mgmt',cat:'acad',p:[1450,712],h:10,zh:'管理學院',en:'College of Management',
- tz:'係一地下一層、地上六層之建築物，在空間組織上採用中國傳統的軸線及庭園架構，前後均有入口，中央中庭為整個建築的中心意識空間，並為視覺上之焦點，外觀上之石柱、柱頭、桁架等造型表現出大樓之力學美感。',
- te:'One basement level and six storeys above ground, organised on the traditional Chinese pattern of axis and courtyard, with entrances at both front and back. The central courtyard is the heart of the building and its visual focus. Stone columns, capitals and trusses on the exterior express the beauty of its structure.'},
+{id:'mgmt',cat:'acad',p:[1456,712],h:11,zh:'管理學院',en:'College of Management',
+ tz:'係一地下一層、地上六層之建築物，在空間組織上採用中國傳統的軸線及庭園架構，前後均有入口，中央中庭為整個建築的中心意識空間，並為視覺上之焦點，外觀上之石柱、柱頭、桁架等造型表現出大樓之力學美感。從空中看，整棟是一個「H」字形：南北兩條長翼，中間以主樓相連。',
+ dz:'本棟系所與單位：經濟學系、財務金融學系（北翼）；企業管理學系、醫療資訊管理研究中心（南翼）；行銷管理研究所（中央主樓）。',de:'In this building: Department of Economics and Department of Finance (north wing); Department of Business Administration and the Research Center for Healthcare Information Management (south wing); Graduate Institute of Marketing Management (main block in the middle).',
+ te:'One basement level and six storeys above ground, organised on the traditional Chinese pattern of axis and courtyard, with entrances at both front and back. The central courtyard is the heart of the building and its visual focus. Stone columns, capitals and trusses on the exterior express the beauty of its structure. Seen from above the building forms a letter H: two long wings to north and south joined by the main block in the middle.'},
 {id:'fount',cat:'view',p:[1280,578],h:8,zh:'噴水池',en:'Fountain',
  tz:'噴水池位在校園中軸線上的大學廣場中央，西邊是圖書館資訊大樓，東邊通往大禮堂，南北接中正大道的紅磚道。圓形水池四周立著一圈圈石燈柱，是校園裡最具代表性的景點之一，也是師生約見面的地方。',
  te:'The fountain stands at the centre of University Plaza on the main axis of the campus, with the Library to the west, the Auditorium to the east, and the brick promenade of Chung-Cheng Boulevard running north and south. Rings of stone lantern pillars surround the round pool, making it one of the best-known sights on campus and a favourite meeting point.'},
 {id:'admin',cat:'land',p:[1338,662],h:17,zh:'行政大樓',en:'Administration Building',
  tz:'係一地下一層、地上七層之金字塔形建築，此建築利用二側通道連接主要建築實體，並界定中央圓形廣場，以做為校園中央廣場之延伸，後側之鐘樓、鼓樓，則象徵學校生活暮鼓晨鐘，生生不息之意象。',
  te:'A pyramid-shaped building with one basement level and seven storeys. Passages on both sides connect to the main mass and frame a circular plaza that extends the central square of the campus. The bell tower and drum tower at the rear evoke the morning bell and evening drum, the unending rhythm of school life.'},
-{id:'qing',cat:'view',p:[1236,644],h:6,zh:'清園',en:'Qing Garden',
+{id:'qing',cat:'view',p:[1236,644],h:6,stand:[1260,668],look:[1245.4,652.3],zh:'清園',en:'Qing Garden',
  tz:'清園之規劃理念以「坐浴春風化雨園林，緬懷教育巨擊風」為主題，營造一處遊憩、冥想、追思的園林，永久紀念林前校長。全區約1200坪，其規劃除了意境符合紀念園之意義及精神內涵外，還考量了自然、美感、創意的藝術性，與校園氣氛的協調性，活動及結構的安全性，維護容易及使用長久性。清園景觀應用現有樟樹林營造各種地貌，山溝、溪澗、丘陵、石壁及地被等，展現森林自然、生態之美，以珊瑚礁呈現海灘意境，並鋪設開闊優質綠地提供自由活動空間。以賞景平台銜接現代感十足的地景藝術區、古典自然的森林區及草原區，簡潔石材鋪設的自然小徑及賞景步道，為來往民眾提供活動空間。進入清園除了觸目所及之植物，還能聽見水池及清晰的溪水聲，水聲因遇三種不同地形，產生三種不同聲音。最有趣的是，水池及清溪都可讓民眾親近玩水，親自體會林前校長「濁清流以治世」之精神風範。',
  te:'Qing Garden is a place for rest, reflection and remembrance, created as a lasting memorial to former President Lin. It covers about 1,200 ping (roughly 4,000 m²). Beyond its meaning as a memorial, the design weighs natural beauty and artistic creativity, harmony with the campus, safety, easy upkeep and long life. The existing camphor grove is shaped into gullies, streams, hillocks, rock walls and ground cover that show the forest’s natural ecology; coral stone suggests a beach, and broad lawns leave room for free activity. A viewing deck links a modern land-art area with the classical forest and meadow, and simple stone paths lead visitors through. Inside you see plants in every direction and hear the pond and the stream; the water crosses three kinds of terrain and makes three different sounds. Best of all, visitors can step in and play in both the pond and the stream.'},
 {id:'lib',cat:'land',p:[1158,582],h:14,zh:'圖書館資訊大樓',en:'Library & Information Building',
@@ -347,27 +350,27 @@ const SPOTS=[
 {id:'aud',cat:'land',p:[1464,580],h:13,zh:'大禮堂',en:'Auditorium',
  tz:'為本校最大集合場所，設有可容納2650人之觀眾席及180人之國際會議廳，造型上採對稱、穩重、中性之風格，正面的迴廊加強了中央廣場活動之效果。',
  te:'The largest gathering place on campus, with seating for 2,650 and an international conference hall for 180. Its form is symmetrical, steady and neutral, and the colonnade across the front adds life to events held in the central square.'},
-{id:'common',cat:'acad',p:[1345,510],h:9,zh:'共同教室',en:'Common Classroom Building',
+{id:'common',cat:'acad',p:[1345,510],h:9,zh:'共同教室',en:'Common Classroom Building',dz:'本棟單位：清江進修推廣暨數位學習中心（西翼，靠中正大道一側）。本棟主要是全校共用的教室，沒有固定系所。',de:'In this building: Ching-Jiang Center for Continuing Education and Digital Learning (west wing, on the Chung-Cheng Blvd side). The rest is shared classrooms used by the whole university; no department is based here.',
  tz:'係一地上五層之ㄇ字型建築，採方院格局，中央留置大中庭以利通風採光，各層教室採單邊走廊處理，迴廊面對中庭，營造出生動之流通氣氛，外加斜屋頂、對稱處理原則，配合不同空間之量體變化，塑造出嚴謹而又豐富之造型。',
  te:'A five-storey U-shaped building laid out as a courtyard block. The large central court brings in air and daylight; classrooms on every floor open to a single-sided corridor facing the court, which keeps the place lively and flowing. Pitched roofs, symmetry and varied volumes give it a form that is both disciplined and rich.'},
-{id:'eng',cat:'acad',p:[1452,494],h:9,zh:'工學院',en:'College of Engineering',
+{id:'eng',cat:'acad',p:[1444,494],h:9,zh:'工學院',en:'College of Engineering',dz:'鄰近系所位置：工學院二館（本棟東側的長棟）——機械工程學系在北段、化學工程學系在南段。創新路東側由北到南是創新大樓與實習工廠、管理學院二館（會計與資訊科技學系、CIRAS 高齡跨域創新研究中心）。',de:'Nearby departments: Engineering Building II (the long building just east of here) – Mechanical Engineering at the north end, Chemical Engineering at the south end. East of Chuang Xin Rd, north to south: the Innovation Building and Practice Workshop, then Management Building II (Accounting and Information Technology; CIRAS Advanced Institute for Aging and Cross-disciplinary Innovation).',
  tz:'由地上五層之一館、二館，地下一層地上三層之工廠所組成，在設計上係以柱廊為主要建築語言，形成主要公共動線，並為室內外空間之互動橋樑。各系所均有獨立之入口，但又相互連通，使全工學院仍能成為一體，在外觀上表現出精準、秩序、理性、有系統的風格。',
  te:'Made up of the five-storey Buildings I and II and a workshop with one basement level and three storeys. Colonnades are its main architectural language: they form the principal public route and bridge indoor and outdoor space. Every department has its own entrance, yet all are connected so that the college remains one whole. The exterior is precise, orderly, rational and systematic.'},
-{id:'sci',cat:'acad',p:[1224,455],h:11,zh:'理學院（一）',en:'College of Science I',
+{id:'sci',cat:'acad',p:[1207,442],h:11,stand:[1271,458],look:[1250,458],zh:'理學院（一）',en:'College of Science I',dz:'本棟系所與單位（理學院一館）：物理學系在西側的方形樓；數學系、衛星大地測量與空間資訊實驗室在靠中正大道的長棟。西邊隔著停車場是理學院二館：生物醫學科學系在最西側的長棟，化學暨生物化學系在長棟東側的中庭樓。',de:'In Science Building I: Department of Physics in the square block on the west side; Department of Mathematics and the Satellite Geodesy and Geospatial Information Laboratory in the long building beside Chung-Cheng Blvd. Across the car park to the west is Science Building II: Biomedical Sciences in the long westernmost building, Chemistry and Biochemistry in the courtyard block on its east side.',
  tz:'係一地上五層之建築物，在空間處理上，除了寬敞的戶外空間，讓跨系所的活動發生於其中，促進各系師生間之交流，並考慮各系擁有獨自的區域，以促進該系所師生間之向心力；在造型上力求活潑有趣而不失嚴謹。',
  te:'A five-storey building. Generous outdoor spaces host activities across departments and encourage exchange between faculty and students, while each department also has an area of its own to build a sense of belonging. The form aims to be lively and interesting without losing rigour.'},
-{id:'law',cat:'acad',p:[1318,421],h:12,zh:'法學院',en:'College of Law',
+{id:'law',cat:'acad',p:[1322,428],h:11,stand:[1291,443],look:[1312,432],zh:'法學院',en:'College of Law',
  tz:'位於中正大道東側、理學院對面，鄰近噴水池與共同教室。（此景點的介紹文字尚未提供，照片取自校園平面配置圖。）',
  te:'On the east side of Chung-Cheng Boulevard, opposite the College of Science and close to the fountain and the Common Classroom Building. (No description has been provided for this spot yet; the photo is taken from the campus map.)'},
-{id:'edu1',cat:'acad',p:[1319,451],h:9,zh:'教育學院（一）',en:'College of Education I',
+{id:'edu1',cat:'acad',p:[1322,458],h:9,stand:[1291,446],look:[1312,456],zh:'教育學院（一）',en:'College of Education I',
  tz:'位於中正大道東側、理學院對面，鄰近噴水池與共同教室。（此景點的介紹文字尚未提供，照片取自校園平面配置圖。）',
  te:'On the east side of Chung-Cheng Boulevard, opposite the College of Science and close to the fountain and the Common Classroom Building. (No description has been provided for this spot yet; the photo is taken from the campus map.)'},
-{id:'edu2',cat:'acad',p:[1361,451],h:10,zh:'教育學院（二）',en:'College of Education II',
+{id:'edu2',cat:'acad',p:[1373,453],h:9,zh:'教育學院（二）',en:'College of Education II',
  tz:'位於中正大道東側、理學院對面，鄰近噴水池與共同教室。（此景點的介紹文字尚未提供，照片取自校園平面配置圖。）',
  te:'On the east side of Chung-Cheng Boulevard, opposite the College of Science and close to the fountain and the Common Classroom Building. (No description has been provided for this spot yet; the photo is taken from the campus map.)'},
 {id:'gym',cat:'life',p:[1040,468],h:12,zh:'體育館',en:'Gymnasium',
- tz:'座落在該校健康路上的體育館，是一棟4層樓高的建築，因應地震帶之故，採滑基式地基，加上鋼骨外露的懸吊式建築設計，猶如羅馬競技場般莊嚴雄偉，氣勢磅礴。由於採鋼骨外露式建築設計，紅磚體育館內完全看不到梁柱，可以有效運用室內空間，加上各項體育設施完善，舉凡壁球、保齡球、桌球、羽球、籃球、攀岩、室內游泳池、健身房、溜冰場、室內人工跑道等，一應俱全，是設備齊全完善的體育館。',
- te:'Standing on Jian Kang Road, the Gymnasium is four storeys tall. Because the campus lies in an earthquake zone it rests on a sliding foundation, and its suspended structure with exposed steel gives it a grandeur like the Roman Colosseum. With the steel frame on the outside, the red-brick hall has no beams or columns inside, so the interior can be used to the full. Facilities include squash, bowling, table tennis, badminton, basketball, rock climbing, an indoor swimming pool, a fitness room, a skating rink and an indoor running track.'},
+ tz:'座落在該校健康路上的體育館，是一棟4層樓高的建築，因應地震帶之故，採滑基式地基，加上鋼骨外露的懸吊式建築設計，猶如羅馬競技場般莊嚴雄偉，氣勢磅礴。由於採鋼骨外露式建築設計，紅磚體育館內完全看不到梁柱，可以有效運用室內空間，加上各項體育設施完善，舉凡壁球、桌球、羽球、籃球、攀岩、室內游泳池、健身房、溜冰場、室內人工跑道等，一應俱全，是設備齊全完善的體育館。',
+ te:'Standing on Jian Kang Road, the Gymnasium is four storeys tall. Because the campus lies in an earthquake zone it rests on a sliding foundation, and its suspended structure with exposed steel gives it a grandeur like the Roman Colosseum. With the steel frame on the outside, the red-brick hall has no beams or columns inside, so the interior can be used to the full. Facilities include squash, table tennis, badminton, basketball, rock climbing, an indoor swimming pool, a fitness room, a skating rink and an indoor running track.'},
 {id:'grad',cat:'life',p:[1057,833],h:8,zh:'碩博生宿舍',en:'Graduate Dormitory',
  tz:'由五棟五層樓之長形建築物所組成，沿山坡配置，並以兩餐廳為其端點，長型巷弄式的戶外空間，增加親切鄰里感，加上優美的斜頂外觀，提供學生一個舒適的生活空間。',
  te:'Five long five-storey buildings set along the slope, with a dining hall at each end. The lane-like outdoor spaces between them create a friendly neighbourhood feeling, and the handsome pitched roofs complete a comfortable place to live.'},
@@ -393,7 +396,9 @@ const FACS=[
 {zh:'田徑場',en:'Track and Field',p:[1074,698],h:3,k:'#3aa76d'},{zh:'游泳池',en:'Swimming Pool',p:[1008,526],h:5,k:'#3aa76d'},
 {zh:'西北側門',en:'Northwest Gate',p:[827,362],h:4,k:'#f29b2c'},{zh:'西南側門',en:'Southwest Gate',p:[850,772],h:4,k:'#f29b2c'},
 {zh:'停車場',en:'Parking',p:[1136,742],h:2,k:'#1c5bb0'},{zh:'停車場',en:'Parking',p:[1003,720],h:2,k:'#1c5bb0'},{zh:'停車場',en:'Parking',p:[790,724],h:2,k:'#1c5bb0'},
-{zh:'理學院（二）',en:'College of Science II',p:[1148,446],h:9,k:'#1c8a6b'},{zh:'語言中心',en:'Language Center',p:[1184,560],h:6,k:'#5b7f9e'},{zh:'資訊處',en:'Office of Information Technology',p:[1182,602],h:6,k:'#5b7f9e'},{zh:'校史館',en:'University History Gallery',p:[1158,582],h:15,k:'#5b7f9e'},{zh:'學術自由碑',en:'Academic Freedom Monument',p:[1298,710],h:3,k:'#2f8fd0'},{zh:'綠蔭大道',en:'Tree-lined Avenue',p:[1345,698],h:2,k:'#3aa76d'},{zh:'教職員工停車場',en:'Staff Parking',p:[1450,464],h:2,k:'#1c5bb0'},{zh:'工學院（二）',en:'College of Engineering II',p:[1496,492],h:8,k:'#1c8a6b'},{zh:'創新大樓',en:'Innovation Building',p:[1537,478],h:8,k:'#5b7f9e'},{zh:'實習工廠',en:'Practice Workshop',p:[1568,480],h:7,k:'#5b7f9e'},{zh:'校徽廣場',en:'Emblem Plaza',p:[1414,580],h:2,k:'#1c5bb0'},{zh:'CCU 地標',en:'CCU Landmark',p:[928,572],h:5,k:'#f2451f'},{zh:'鳳凰大道',en:'Phoenix Boulevard',p:[1030,577],h:2,k:'#3aa76d'},{zh:'廁所',en:'Restroom',p:[946,546],h:3,k:'#8a8f98'},{zh:'廁所',en:'Restroom',p:[993,676],h:3,k:'#8a8f98'}];
+{zh:'經濟學系',en:'Dept. of Economics',p:[1447,685],h:7,k:'#1c8a6b'},{zh:'財務金融學系',en:'Dept. of Finance',p:[1484,685],h:7,k:'#1c8a6b'},{zh:'企業管理學系',en:'Dept. of Business Administration',p:[1430,739],h:7,k:'#1c8a6b'},{zh:'醫療資訊管理研究中心',en:'Healthcare Information Management Research Center',p:[1482,739],h:7,k:'#1c8a6b'},{zh:'行銷管理研究所',en:'Graduate Institute of Marketing Management',p:[1456,718],h:12,k:'#1c8a6b'},
+ {zh:'理學院二館',en:'Science Building II',p:[1122,468],h:11,k:'#1c8a6b'},{zh:'生物醫學科學系',en:'Dept. of Biomedical Sciences',p:[1122,440],h:10,k:'#1c8a6b'},{zh:'化學暨生物化學系',en:'Dept. of Chemistry and Biochemistry',p:[1150,437],h:7,k:'#1c8a6b'},{zh:'物理學系',en:'Dept. of Physics',p:[1204,458],h:7,k:'#1c8a6b'},{zh:'數學系',en:'Dept. of Mathematics',p:[1248,452],h:11,k:'#1c8a6b'},{zh:'衛星大地測量與空間資訊實驗室',en:'Satellite Geodesy and Geospatial Information Lab',p:[1248,432],h:11,k:'#1c8a6b'},{zh:'地震科學教育館',en:'Earthquake Science Education Hall',p:[1209,491],h:5,k:'#5b7f9e'},{zh:'語言中心',en:'Language Center',p:[1184,560],h:6,k:'#5b7f9e'},{zh:'資訊處',en:'Office of Information Technology',p:[1182,602],h:6,k:'#5b7f9e'},{zh:'校史館',en:'University History Gallery',p:[1158,582],h:15,k:'#5b7f9e'},{zh:'學術自由碑',en:'Academic Freedom Monument',p:[1298,710],h:3,k:'#2f8fd0'},{zh:'綠蔭大道',en:'Tree-lined Avenue',p:[1345,698],h:2,k:'#3aa76d'},{zh:'教職員工停車場',en:'Staff Parking',p:[1450,464],h:2,k:'#1c5bb0'},{zh:'工學院二館',en:'Engineering Building II',p:[1496,479],h:9,k:'#1c8a6b'},{zh:'機械工程學系',en:'Dept. of Mechanical Engineering',p:[1496,449],h:7,k:'#1c8a6b'},{zh:'化學工程學系',en:'Dept. of Chemical Engineering',p:[1496,509],h:7,k:'#1c8a6b'},{zh:'創新大樓',en:'Innovation Building',p:[1549,482],h:8,k:'#5b7f9e'},{zh:'實習工廠',en:'Practice Workshop',p:[1585,480],h:6,k:'#5b7f9e'},{zh:'管理學院二館',en:'Management Building II',p:[1552,521],h:9,k:'#1c8a6b'},{zh:'會計與資訊科技學系',en:'Dept. of Accounting and Information Technology',p:[1538,523],h:7,k:'#1c8a6b'},{zh:'CIRAS 高齡跨域創新研究中心',en:'CIRAS Aging and Cross-disciplinary Innovation Research Center',p:[1568,519],h:7,k:'#1c8a6b'},{zh:'管理學院二館停車場',en:'Management II Parking',p:[1597,518],h:2,k:'#1c5bb0'},
+ {zh:'清江進修推廣暨數位學習中心',en:'Ching-Jiang Center for Continuing Education and Digital Learning',p:[1325,523],h:8,k:'#1c8a6b'},{zh:'法學院汽車停車場',en:'College of Law Parking',p:[1371,427],h:2,k:'#1c5bb0'},{zh:'AED（法學院一樓大廳）',en:'AED (College of Law lobby, 1F)',p:[1318,436],h:5,k:'#d0453a'},{zh:'校徽廣場',en:'Emblem Plaza',p:[1414,580],h:2,k:'#1c5bb0'},{zh:'CCU 地標',en:'CCU Landmark',p:[928,572],h:5,k:'#f2451f'},{zh:'鳳凰大道',en:'Phoenix Boulevard',p:[1030,577],h:2,k:'#3aa76d'},{zh:'廁所',en:'Restroom',p:[946,546],h:3,k:'#8a8f98'},{zh:'廁所',en:'Restroom',p:[993,676],h:3,k:'#8a8f98'}];
 const TOURS=[
  {zh:'校園精華路線',en:'Campus highlights',dz:'第一次來最推薦：從校門經寧靜湖、中央廣場，一路走到體育館。',de:'Best for a first visit: from the gate past the lake and the central plaza to the Gymnasium.',stops:['gate','lake','act','hum','soc','mgmt','admin','qing','lib','aud','common','eng','sci','gym']},
  {zh:'學院巡禮',en:'Colleges tour',dz:'走訪文、社科、管理、工、教育、法、理各學院大樓。',de:'A walk past the college buildings: Humanities, Social Sciences, Management, Engineering, Education, Law and Science.',stops:['hum','soc','mgmt','eng','common','edu2','edu1','law','sci']},
@@ -796,7 +801,7 @@ rectAt(1339,721.5,18.8,7.9,'#aee58f',.07);(function(){const c=W(1340,775);[[14.4
     const gl=new T.Mesh(new T.ShapeGeometry((()=>{const q=new T.Shape();q.moveTo(-3.3,0);q.lineTo(3.3,0);q.lineTo(0,1.5);q.closePath();return q})()),M('#7fb0c4'));gl.position.set(0,4.85,10.92);g.add(gl)})();
   box(3.2,3,2.6,'#f1e6e2',-5.4,0,8.6,g);box(3.4,.25,2.8,'#e79aa6',-5.4,3,8.6,g);
   for(let i=0;i<4;i++)box(9.4-i*.5,.2,.6,ST,0,.6-i*.2,11.3+i*.6,g);box(10,.6,2.2,'#d8cfc0',0,0,10,g)})();
-// Common Classroom: U-shaped court block with orange pitched roofs
+// Common Classroom: U-shaped court block with orange pitched roofs (roofscape after the satellite view)
 (function(){const g=G('common',0),BR='#b96e52',BR2='#a85f47',ST='#dcd3c3',RF='#cd6a50',RF2='#bf5f47',WH='#f3efe8',GLS='#46545d',F=1.25;
   const cvs=(fn,w=64,h=64)=>{const t=document.createElement('canvas');t.width=w;t.height=h;fn(t.getContext('2d'));const x=new T.CanvasTexture(t);x.wrapS=x.wrapT=T.RepeatWrapping;return x};
   const bricks=(x,c)=>{x.fillStyle=c;x.fillRect(0,0,64,64);x.fillStyle='rgba(60,20,10,.10)';for(let r=0;r<8;r++){x.fillRect(0,r*8+7,64,1);for(let k=0;k<4;k++)x.fillRect(k*16+(r%2?8:0),r*8,1,7)}x.fillStyle=ST;x.fillRect(0,0,64,5);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,5,64,1)};
@@ -817,16 +822,17 @@ rectAt(1339,721.5,18.8,7.9,'#aee58f',.07);(function(){const c=W(1340,775);[[14.4
   let h;
   h=mass(6,6.5,-6.5,5.25,4,BR,'e');skirt(6.3,6.8,-6.5,h,5.25,1,.6);ac(-7.3,h+1.1,5.2);front(4.2,-6.5,h-1.3,8.55);
   h=mass(3.5,5.5,-11.25,6.5,3);box(3.3,.14,3.6,WH,-11.25,h,5.6,g);parapet(3.5,3.6,-11.25,h,5.5);shed(3.7,2.2,-11.25,h+.42,8.3,.42);(()=>{const sp=new T.Mesh(new T.BoxGeometry(1.5,.08,1.1),M('#39527e'));sp.position.set(-11.4,h+.4,5.4);sp.rotation.x=.35;g.add(sp)})();
-  h=mass(7,10,-8.5,-3,4,BR,'e');box(7,.9,10,BR,-8.5,h,-3,g);parapet(7,3.6,-8.5,h+.9,-6.2);skirt(7.3,6,-8.5,h+.9,-1,1,.62);ac(-9.3,h+2,-1);box(2.6,2.4,2.6,BR2,-6.6,h,-6.3,g);box(2.8,.2,2.8,'#5a5f5c',-6.6,h+2.4,-6.3,g);box(3.4,.25,3,'#8fa890',-10,h+.9,-6.4,g);
-  h=mass(3,5,-11.5,-3.5,3);box(2.8,.12,4.8,'#8fa890',-11.5,h,-3.5,g);parapet(3,5,-11.5,h,-3.5);
-  h=mass(10,5.5,0,-6.25,4,BR,'s');parapet(10,5.5,0,h,-6.25);box(9.6,.12,5,'#8fa890',0,h,-6.25,g);mass(4.6,1,0,-3.3,4,BR2,'s');box(4.6,.5,1,BR2,0,4*F+.2,-3.3,g);front(4.6,0,4*F-.6,-2.78);gable(5,1.4,5.2,RF2,0,4*F+.62,-5.6,g);
+  h=mass(7,10,-8.5,-3,4,BR,'e');box(7,.9,10,BR,-8.5,h,-3,g);parapet(7,3.8,-8.5,h+.9,.1);skirt(7.3,6.2,-8.5,h+.9,-4.9,1,.62);ac(-9.3,h+2,-4.9);box(2.8,1.6,2.8,BR2,-6.5,h+.9,.3,g);box(3,.2,3,'#5a5f5c',-6.5,h+2.5,.3,g);skirt(3,3,-10.3,h+.9,.3,.8,.3,RF2);
+  h=mass(3,5,-11.5,-3.5,3);box(2.8,.12,4.8,'#7f8581',-11.5,h,-3.5,g);parapet(3,5,-11.5,h,-3.5);skirt(1.9,1.9,-11.9,h,-5,.6,.3,RF2);
+  h=mass(10,5.5,0,-6.25,4,BR,'s');parapet(10,5.5,0,h,-6.25);box(9.6,.12,5,'#7f8581',0,h,-6.25,g);cyl(.75,.75,.35,'#cfcabd',1.2,h,-6.6,g,14);(()=>{const d=new T.Mesh(new T.SphereGeometry(.7,14,8,0,Math.PI*2,0,Math.PI/2),M('#e3ded1'));d.position.set(1.2,h+.35,-6.6);g.add(d)})();mass(4.6,1,0,-3.3,4,BR2,'s');box(4.6,.5,1,BR2,0,4*F+.2,-3.3,g);front(4.6,0,4*F-.6,-2.78);gable(5,1.4,2.6,RF2,0,4*F+.62,-4.3,g);
   [-3.4,3.4].forEach(x=>{box(1.8,1.6,1.8,BR2,x,h,-7.6,g);box(2,.18,2,'#5a5f5c',x,h+1.6,-7.6,g)});
   h=mass(7,7,7,3.5,4,BR,'w');skirt(7.3,7.3,7,h,3.5,1,.6);ac(6.2,h+1.1,3.4);front(4.4,7,h-1.3,7.05);box(2.2,1.3,2.2,BR2,5.2,h+.9,1.8,g);box(2.4,.3,2.4,RF,5.2,h+2.2,1.8,g);
-  h=mass(6.5,9,7.75,-4.5,4,BR,'w');box(6.5,1,9,BR,7.75,h,-4.5,g);box(6.2,.14,8.7,WH,7.75,h+1,-4.5,g);parapet(6.5,9,7.75,h+1,-4.5);skirt(4.6,4,6.4,h+1,-6.6,1,.55);box(2.6,2,2.6,BR2,9.4,h+1,-2,g);box(2.8,.2,2.8,'#5a5f5c',9.4,h+3,-2,g);shed(3.2,2.6,10.2,h+1.6,-6.4,0,-.4);ac(7.2,h+1.15,-3,2);
+  h=mass(6.5,9,7.75,-4.5,4,BR,'w');box(6.5,1,9,BR,7.75,h,-4.5,g);box(6.2,.14,8.7,WH,7.75,h+1,-4.5,g);parapet(6.5,9,7.75,h+1,-4.5);skirt(6.2,4.6,7.75,h+1,-6.6,1,.55);box(2.2,.3,2.2,'#5a5f5c',6.8,h+1.05,-1.9,g);box(2.6,2,2.6,BR2,9.4,h+1,-2,g);skirt(2.9,2.9,9.4,h+3,-2,.8,.25,RF2);ac(7.2,h+1.15,-3,2);
   h=mass(2.6,7.5,11.8,1.75,3);box(2.4,.14,5.4,WH,11.8,h,.8,g);parapet(2.6,5.4,11.8,h,.7);shed(2.8,2.3,11.8,h+.45,4.6,.42);
+  h=mass(3.4,5.6,12.7,-5.6,3);box(3.2,.14,5.4,'#8fc48a',12.7,h,-5.6,g);parapet(3.4,5.6,12.7,h,-5.6);skirt(1.9,2.2,13.3,h,-7.2,.7,.3,RF2);
   [[-9.5,8.5],[-3.5,8.5]].forEach(p=>pil(p[0],p[1],4*F));[[3.5,7],[10.5,7]].forEach(p=>pil(p[0],p[1],4*F));bal(-8.6,8.8,1.4);bal(-4.4,8.8,1.4);bal(4.5,7.3,1.5);bal(9.5,7.3,1.5);
   h=mass(2.4,2.4,-4.2,.8,3,BR,'e');parapet(2.4,2.4,-4.2,h,.8);box(2,.12,2,'#8fa890',-4.2,h,.8,g);h=mass(2,2.4,4.4,-1.2,3,BR,'w');parapet(2,2.4,4.4,h,-1.2);box(1.6,.12,2,'#8fa890',4.4,h,-1.2,g);
-  tank(-7.4,4*F+2.1,-.2);tank(-6.3,4*F+2.1,-.2);tank(8.6,4*F+1.3,-6.2);tank(6.6,4*F+1.3,-1.4);
+  tank(-7.4,4*F+2.1,-4.2);tank(-6.3,4*F+2.1,-4.2);tank(8.6,4*F+1.3,-6.2);tank(6.6,4*F+1.3,-1.4);
   [[-6.5,9.3,4.6],[7.6,7.9,4.2],[-11.3,9.7,2.8]].forEach(q=>{box(q[2],.55,.6,'#4c9a44',q[0],0,q[1],g);box(q[2]-.3,.2,.5,'#63b356',q[0],.5,q[1],g)});
   // low entrance pavilion beside the east wing with its gabled porch on brick columns, and the link to the west wing
   h=mass(4.6,4.2,1.2,5.6,2);skirt(5,4.6,1.2,h,5.6,1.15,.25,RF2);
@@ -839,8 +845,9 @@ rectAt(1339,721.5,18.8,7.9,'#aee58f',.07);(function(){const c=W(1340,775);[[14.4
   // chequered forecourt, planted court between the wings with its round table, and side doors towards the library
   (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#8f9189';x.fillRect(0,0,64,64);x.fillStyle='#e4dfd3';x.fillRect(5,5,54,54);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(6,3);
     const p=new T.Mesh(new T.PlaneGeometry(9,4.5),new T.MeshLambertMaterial({map:tx}));p.rotation.x=-Math.PI/2;p.position.set(1.6,.085,14.4);p.receiveShadow=true;g.add(p)})();
-  box(6.6,.08,6.6,'#d9d2c4',0,.02,.2,g).castShadow=false;disc(2.1,'#84c76a',-1,.11,-.4,g);cyl(.7,.7,.12,WH,1.6,.7,.9,g,14);cyl(.1,.1,.7,WH,1.6,0,.9,g,6);
-  [[-1.6,-.9,1.5],[.2,1.8,1.2],[-2.4,1.6,1.1]].forEach(p=>{cyl(.15,.2,1.8,'#6b5138',p[0],0,p[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(p[2],0),M('#3f8f48'));t.position.set(p[0],2.7,p[1]);t.castShadow=true;g.add(t)});
+  (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#8f9189';x.fillRect(0,0,64,64);x.fillStyle='#ddd6c8';x.fillRect(5,5,54,54);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(5,5);const p=new T.Mesh(new T.PlaneGeometry(6.6,6.6),new T.MeshLambertMaterial({map:tx}));p.rotation.x=-Math.PI/2;p.position.set(0,.09,.2);p.receiveShadow=true;g.add(p)})();
+  [[-.9,-1.6],[.6,-.7],[2.2,1]].forEach(p=>{cyl(.06,.06,1.9,'#8d8a84',p[0],0,p[1],g,6);cyl(.12,.85,.35,WH,p[0],1.75,p[1],g,12);cyl(.5,.5,.08,'#cfc8bb',p[0],.62,p[1],g,10)});
+  [[-2.2,2.4,1.3],[.3,2.9,1.1],[-2.6,.2,1],[2.6,-1.6,.9]].forEach(p=>{cyl(.15,.2,1.8,'#6b5138',p[0],0,p[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(p[2],0),M('#3f8f48'));t.position.set(p[0],2.7,p[1]);t.castShadow=true;g.add(t)});
   [[-12.1,-3.5],[-13.1,6.5]].forEach(p=>{box(.9,.2,2.4,ST,p[0]-.3,2.4,p[1],g);box(.14,2.1,1.5,'#2f3b44',p[0]+.02,.1,p[1],g)});
   [[6.4,11.2],[-4,11.4]].forEach(p=>{box(1.3,.4,1.3,'#b9756a',p[0],0,p[1],g);cyl(.18,.24,2.2,'#6b5138',p[0],.4,p[1],g,7);const t=new T.Mesh(new T.IcosahedronGeometry(1.6,0),M('#4f9f45'));t.position.set(p[0],3.6,p[1]);t.castShadow=true;g.add(t)})})();
 // Humanities: pale walls with wavy parapet and twin capped towers
@@ -881,82 +888,154 @@ const castleTex=(()=>{const t=document.createElement('canvas');t.width=t.height=
     gb=(w,h,d,x,y,z,fl)=>{const bx=Math.max(1,Math.round(w/1.75)),bz=Math.max(1,Math.round(d/1.75)),m=new T.Mesh(new T.BoxGeometry(w,h,d),[gm(bz,fl),gm(bz,fl),top,top,gm(bx,fl),gm(bx,fl)]);m.position.set(x,y+h/2,z);m.castShadow=m.receiveShadow=true;g.add(m);
       box(w+.5,.45,d+.5,ST,x,y+h,z,g);box(w-.3,.12,d-.3,RFG,x,y+h+.34,z,g)},
     tanks=(x,y,z,n)=>{for(let k=0;k<n;k++){cyl(.45,.45,.85,'#f2f3f1',x+k*1.1,y,z,g,12);cyl(.47,.47,.08,'#c9cdd0',x+k*1.1,y+.4,z,g,12)}};
-  gb(28,5.6,5,0,0,-10.8,4);[-10.6,10.6].forEach(x=>{gb(7,5.6,14.4,x,0,-2.6,4);gb(7.8,5.6,6.6,x,0,6.9,4);tanks(x-1.2,6.1,7.4,2);box(3.4,.5,2.4,'#8fae8a',x+.6,6.05,5.4,g);box(1.3,.6,1,'#cfd3d6',x-2.2,6.05,-4,g)});
-  gb(13.6,9.8,8,0,0,-3.2,7);[-6,6].forEach(x=>{gb(2.6,10.9,2.6,x,0,.6,7)});gb(8.6,1.6,5,0,10.25,-3.4,1);
-  tanks(-1.65,12.3,-2.4,4);(()=>{const v=new T.Mesh(new T.CylinderGeometry(1.5,1.5,6,16,1,false,0,Math.PI),M('#f2f3f1'));v.rotation.z=Math.PI/2;v.rotation.y=Math.PI/2;v.position.set(0,12.25,-4.4);g.add(v)})();
-  box(3.6,3.9,.18,ST,0,5.4,.86,g);(()=>{const o=new T.Mesh(new T.CircleGeometry(1,26),M('#2c3a46'));o.scale.set(1.05,1.4,1);o.position.set(0,7.35,.97);g.add(o);const r=new T.Mesh(new T.RingGeometry(1,1.16,26),M('#f4f1ea'));r.scale.set(1.05,1.4,1);r.position.set(0,7.35,.98);g.add(r)})();
-  // open courtyard between the wings: paved floor, two levels of pink beam bridges with pergola ribs, grey entrance columns and steps
-  box(13.6,.12,9.4,'#d9d2c4',0,0,5.6,g).castShadow=false;
-  [[2.7,6.2,3.4],[4.5,8.3,2.2]].forEach((L,n)=>{box(13.6,.3,L[2],PKB,0,L[0],L[1],g);box(13.6,.55,.2,PKB,0,L[0]+.3,L[1]+L[2]/2,g);box(13.6,.55,.2,PKB,0,L[0]+.3,L[1]-L[2]/2,g);
-    for(let k=0;k<7;k++)box(.22,.9,L[2]+.2,'#f1ece4',-6+k*2,L[0]+.3,L[1],g)});
-  box(13.6,.3,2,PKB,0,2.7,2.6,g);box(13.6,.3,2,PKB,0,4.5,2.6,g);[-4.6,-1.5,1.5,4.6].forEach(x=>{box(.55,4.5,.55,'#bdbab2',x,0,9.2,g);box(.55,2.7,.55,'#bdbab2',x,0,4.6,g)});
-  for(let i=0;i<4;i++)box(9.4-i*.5,.17,.5,ST,0,.5-i*.17,10.2+i*.5,g);
-  [-9.6,-3.4,3.4,9.6].forEach((x,k)=>{const t=new T.Mesh(new T.IcosahedronGeometry(1.5+k%2*.3,0),M(k%2?'#4f9f45':'#5fb04e'));t.position.set(x,3.3,12.6);t.castShadow=true;g.add(t);cyl(.16,.2,2.1,'#6b5138',x,0,12.6,g,6)})})();
+  // H plan, after the satellite view (orientation unchanged: the wings run east-west, local z; local -x is north):
+  // two long parallel wings with a square block at each end, joined only in the middle by the taller main block; a stepped pergola court on the west, a tree court on the east closed by a low covered walk
+  const BX=9.75,BL=24,CAP=7.4;
+  [-BX,BX].forEach((x,k)=>{const sh=k?-1.2:1.2;gb(6.4,5.6,BL,x,0,sh,4);[1,-1].forEach(e=>{const z=sh+e*(BL/2+CAP/2-.6),ox=x+Math.sign(x)*.9;gb(CAP,6.6,CAP,ox,0,z,5);tanks(ox-1.4,7.1,z+1.6,2);box(1.6,.7,1.2,'#cfd3d6',ox+1.4,7.05,z-1.6,g)});
+    for(let i=0;i<5;i++)box(.5,.5,2.6,'#d9d6cf',x-Math.sign(x)*1.2,6.05,sh-8+i*4,g);box(2.6,.12,BL-3,'#a9a69c',x+Math.sign(x)*1,6.06,sh,g)});
+  // main block across the middle: taller, brown tiled roof terraces, a ribbed grey roof and three round tanks
+  gb(13.1,9.8,9.4,0,0,0,7);[[-4.4,-2.6],[-4.4,2.6],[4.4,-2.6],[4.4,2.6],[0,3.3]].forEach(q=>{box(3.6,.5,3,'#a5644e',q[0],10.25,q[1],g);box(3.2,.12,2.6,'#8f5241',q[0],10.75,q[1],g)});
+  box(4.6,1.3,4.2,'#aeb3b8',.2,10.25,-1.4,g);for(let i=0;i<8;i++)box(.14,.14,4.2,'#d5d9dc',-1.9+i*.6,11.55,-1.4,g);[-1.3,0,1.3].forEach(dz=>{cyl(.62,.62,.9,'#e9e7e0',-2.9,10.75,-.4+dz,g,14);cyl(.3,.3,.3,'#bdbab2',-2.9,11.65,-.4+dz,g,10)});
+  box(3.6,3.9,.18,ST,0,5.4,4.76,g);(()=>{const o=new T.Mesh(new T.CircleGeometry(1,26),M('#2c3a46'));o.scale.set(1.05,1.4,1);o.position.set(0,7.35,4.87);g.add(o);const r=new T.Mesh(new T.RingGeometry(1,1.16,26),M('#f4f1ea'));r.scale.set(1.05,1.4,1);r.position.set(0,7.35,4.88);g.add(r)})();
+  // west court: paved, with concrete pergola frames stepping down from the main block towards the entrance steps
+  box(13.1,.12,12.2,'#d9d2c4',0,0,10.8,g).castShadow=false;const PG='#cfcabf';
+  [[4.4,6.2,3],[3.2,9.4,3.2],[2.1,12.8,3.4]].forEach(L=>{[-5.6,-1.9,1.9,5.6].forEach(x=>[-1,1].forEach(e=>box(.4,L[0],.4,PG,x,0,L[1]+e*L[2]/2,g)));[-1,1].forEach(e=>box(11.8,.34,.4,PG,0,L[0],L[1]+e*L[2]/2,g));
+    [-5.6,-3.75,-1.9,0,1.9,3.75,5.6].forEach(x=>box(.3,.3,L[2]+.4,PG,x,L[0]+.02,L[1],g));box(11,.1,L[2]-.6,'#b9765f',0,.07,L[1],g)});
+  for(let i=0;i<4;i++)box(10-i*.5,.17,.5,ST,0,.5-i*.17,15.3+i*.5,g);
+  // east court: lawn and trees, and the low grey-roofed walk that joins the two wings at the far end
+  box(13.1,.14,11.4,'#a6e08a',0,0,-10.6,g).castShadow=false;[[-3.4,-8.2],[1.2,-7.4],[3.6,-10.6],[-1.4,-11.4],[-4,-12.2]].forEach((q,k)=>{cyl(.16,.2,2,'#6b5138',q[0],0,q[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(1.45+k%2*.4,0),M(k%2?'#3f8f48':'#4f9f45'));t.position.set(q[0],3.2,q[1]);t.castShadow=true;g.add(t)});
+  box(13.1,.3,2.8,'#b9bcc0',0,3,-15,g);for(let i=0;i<9;i++)box(13.1,.06,.08,'#d9dcdf',0,3.3,-16.2+i*.3,g);[-5.6,-1.9,1.9,5.6].forEach(x=>[-16,-14].forEach(z=>box(.35,3,.35,'#bdbab2',x,0,z,g)));
+  [-12.6,12.6].forEach((x,k)=>[6,10,14].forEach(z=>{const t=new T.Mesh(new T.IcosahedronGeometry(1.4,0),M(k?'#4f9f45':'#5fb04e'));t.position.set(x+Math.sign(x)*3.2,3.2,z-8);t.castShadow=true;g.add(t);cyl(.16,.2,2.1,'#6b5138',x+Math.sign(x)*3.2,0,z-8,g,6)}))
+})();
 // Engineering: two long bars, red diamond emblem, colonnade and blue steps
-(function(){const g=G('eng',-Math.PI/2),BR='#b5604c',BR2='#a8553f',GY='#c9c5ba',SOL='#2c4f86',BG='#dccbb2';   // after the aerial photo, south to north: Engineering I (long north-south bar), Engineering II, the Innovation Building, the Practice Workshop
+(function(){const g=G('eng',-Math.PI/2),BR='#b5604c',BR2='#a8553f',GY='#c9c5ba',SOL='#2c4f86',BG='#dccbb2';   // Engineering I
   const solar=(x,z,w,d,y)=>{box(w,.1,d,SOL,x,y,z,g);for(let k=1;k<4;k++)box(w,.12,.05,'#9fb4cf',x,y,z-d/2+k*d/4,g)},kit=(x,z,y)=>{box(1.6,.8,1.2,'#cfd3d6',x,y,z,g);cyl(.35,.35,.7,'#b9bdc0',x+1.4,y,z,g,10)};
   block(7,6.2,24,BR,0,0,0,g,5,'#e9dccb');block(7.1,1.3,24.1,GY,0,6.2,0,g,1,'#55626b');box(7.4,.25,24.4,'#a9a59b',0,7.5,0,g);
   solar(0,7.6,5.6,6.6,7.78);solar(0,-1,5.6,5,7.78);solar(0,-8,5.6,5.6,7.78);kit(-.6,3.4,7.75);gable(7.6,1.5,2.6,GY,0,7.75,-3.9,g,Math.PI/2);
-  box(1.2,7.5,2.4,BR2,3.9,0,4,g);box(1.2,7.5,2.4,BR2,3.9,0,-5,g);cols(g,3,4.6,12.4,2.8,.28,'#f3f1ea');
-  block(20,5.6,6.4,BR,-.7,0,-16,g,4,'#e9dccb');block(20.1,1.2,6.5,GY,-.7,5.6,-16,g,1,'#55626b');box(20.4,.25,6.8,'#a9a59b',-.7,6.8,-16,g);gable(5.2,1.9,7,GY,-.7,7.05,-16,g);kit(-6,-16,7.05);kit(5,-16,7.05);cols(g,5,9,-12.5,2.6,.26,'#f3f1ea');
-  block(28,5,6.6,BR2,-5.4,0,-30.6,g,4,'#e9dccb');block(28.1,1.1,6.7,GY,-5.4,5,-30.6,g,1,'#55626b');box(28.4,.25,7,'#a9a59b',-5.4,6.1,-30.6,g);
-  [-18.2,7.4].forEach(x=>{box(4.2,7,7.4,BR,x,0,-30.6,g);box(4.5,.25,7.7,'#a9a59b',x,7,-30.6,g)});box(6,7.4,7.2,BR,-5.4,0,-30.6,g);gable(6.4,1.4,7.6,GY,-5.4,7.4,-30.6,g);cols(g,6,10,-26.9,2.6,.26,'#f3f1ea');g.children.slice(-6).forEach(c=>c.position.x-=5.4);kit(-12,-30.6,6.35);kit(1,-30.6,6.35);
-  block(22,5,8,BG,-5,0,-41.9,g,3,'#6b7a80');box(22.4,.25,8.4,'#bfb39c',-5,5,-41.9,g);box(12,.9,5,'#eef1f2',-3,5.25,-41.9,g);box(3.6,7.4,3.6,BG,-14.2,0,-40.9,g);box(3.9,.25,3.9,'#bfb39c',-14.2,7.4,-40.9,g);
-  block(6,5.6,6,BG,-21,0,-40.3,g,3,'#6b7a80');box(6.3,.25,6.3,'#bfb39c',-21,5.6,-40.3,g);solar(-21,-40.3,4.6,4.6,5.9)})();
-// Science: two long dark-brick slabs
-(function(){const w=W(1148,446),g=new T.Group();g.position.set(w[0],0,w[1]);scene.add(g);bgGroups.push(g);const k=brickKit(g,'#ad5140',1.22,true),RFW='#dcdcd6';let h;   // College of Science II, after the drone photo from above the College of Law: a brick quadrangle west of Science I — four wings round a planted court, pale flat roofs, stair towers at the corners
-  [[0,-7.6,24,5,5],[0,7.6,24,5,4]].forEach(q=>{h=k.mass(q[2],q[3],q[0],q[1],q[4],'qqqq');k.parapet(q[2],q[3],q[0],h,q[1],RFW)});
-  [[-9.6,0,4.8,10.2,5],[9.6,0,4.8,10.2,5]].forEach(q=>{h=k.mass(q[2],q[3],q[0],q[1],q[4],'pqpq');k.parapet(q[2],q[3],q[0],h,q[1],RFW)});
-  [[-11.2,-9],[11.2,-9],[11.2,9]].forEach(p=>{h=k.mass(3,3,p[0],p[1],6,'ssss');k.parapet(3,3,p[0],h,p[1],'#8f8d88')});
-  for(let i=0;i<4;i++){const p=new T.Mesh(new T.BoxGeometry(3.6,.08,1.8),M('#8ea0b8'));p.position.set(-6.4+i*4.2,5*1.22+.55,-7.6);p.rotation.x=.3;g.add(p)}box(2.4,1.2,2,'#e9e9e4',4,4*1.22+.1,7.6,g);
-  disc(4.4,'#84c76a',0,.09,0,g);[[-2,-1],[1.8,1.2],[0,-2.4]].forEach(p=>{cyl(.15,.2,1.6,'#6b5138',p[0],0,p[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(1.3,0),M('#4f9f45'));t.position.set(p[0],2.5,p[1]);g.add(t)});
-  box(4,.3,1.6,'#d9c9a8',0,0,10.9,g);box(4.4,.25,1.6,'#ad5140',0,2.5,10.9,g);[-1.8,1.8].forEach(x=>box(.35,2.5,.35,'#ad5140',x,0,11.4,g))})();
-// College of Science I, after the drone photo: a seven-storey brick slab banded in pale stone under red gabled roofs, with gable-topped towers, a white rooftop plant room, and lower blocks in front — a pitched-roof wing, roof terraces, and the entrance block raised on tall brick columns with a glazed slope behind it
-(function(){const g=G('sci',Math.PI/2);g.scale.setScalar(.9);const BR='#b4543f',RR='#c9544a',DKR='#8f2f2a',{mass,parapet,green,ST}=brickKit(g,BR,1.2,true);let h;   // local +z is the entrance front (south); faces for mass(): north, east, south, west
-  h=mass(22,6,0,-4,7,'qqqq');parapet(22,6,0,h,-4,'#5f5d5a');box(2.8,1.7,2.6,'#f1f1ee',-.5,h+.1,-4.4,g);box(3,.12,2.8,'#dcdcd8',-.5,h+1.8,-4.4,g);for(let i=0;i<3;i++){const p=new T.Mesh(new T.BoxGeometry(2.4,.08,3.4),M('#8ea0b8'));p.position.set(-8+i*2.6,h+.7,-4);p.rotation.z=.25;g.add(p)}
-  [[7.4,7.2,2.3],[1.9,3.4,1.3]].forEach(q=>{const t=mass(q[1],6.3,q[0],-4,1,'wpwp',h);box(q[1]+.2,.14,6.5,ST,q[0],t,-4,g);gable(q[1]+.5,q[2],6.9,RR,q[0],t+.14,-4,g);gable(q[1]-.6,q[2]*.8,.1,DKR,q[0],t+.2,-.5,g)});
-  [[-12.4,-5.4],[-9.3,-1.6]].forEach((p,i)=>{const t=mass(3.2,3.2,p[0],p[1],8-i,'ssss');box(3.4,.14,3.4,ST,p[0],t,p[1],g);gable(3.6,1.5,3.5,RR,p[0],t+.14,p[1],g)});
-  h=mass(9.5,6,-8.2,3.4,3,'qqqq');parapet(9.5,6,-8.2,h,3.4,'#6a6866');gable(4.6,1.4,8.4,RR,-8.6,h+.3,3.2,g,Math.PI/2);box(8.2,.3,4.4,BR,-8.6,h,3.2,g);for(let i=0;i<3;i++)box(.5,.45,.4,'#e9ebea',-12+i*.7,h+.5,5.6,g);
-  h=mass(7.5,5,-.2,2.9,2,'qqqq');parapet(7.5,5,-.2,h,2.9,'#6a6866');box(3,.1,2,'#57a87a',-1.6,h+.02,2.2,g);box(2,1.3,1.8,BR,1.6,h,3.6,g);box(2.2,.12,2,'#5f5d5a',1.6,h+1.3,3.6,g);
-  [[4.6,1.2],[7.8,1.2],[11,1.2],[4.6,5.6],[7.8,5.6],[11,5.6]].forEach(p=>{box(.6,2.8,.6,BR,p[0],0,p[1],g);box(.72,.16,.72,ST,p[0],2.64,p[1],g)});h=mass(7.6,5.4,7.8,3.4,2,'qqqq',2.8);parapet(7.6,5.4,7.8,h,3.4,'#6a6866');box(7.8,.14,5.6,ST,7.8,2.8,3.4,g);
-  gable(3.6,1.5,.2,DKR,9.4,h-.9,6.2,g);box(3.6,.9,.2,DKR,9.4,h-1.8,6.2,g);(()=>{const sl=new T.Mesh(new T.BoxGeometry(6.4,.12,3),M('#56646e'));sl.position.set(6.6,h+.9,-.2);sl.rotation.x=-.6;g.add(sl);for(let i=0;i<5;i++){const r=new T.Mesh(new T.BoxGeometry(.08,.14,3),M('#c9ced2'));r.position.set(4+i*1.3,h+.93,-.2);r.rotation.x=-.6;g.add(r)}})();
-  box(9,.2,4,'#b9b3a8',8,0,8.4,g);for(let i=0;i<3;i++)box(9.6+i*.6,.1,.45,'#a9a39a',8,.1-i*.05,10.5+i*.4,g);[[5.4,7.6],[10.4,7.8]].forEach(p=>{cyl(.5,.55,.5,'#c9c5bc',p[0],.2,p[1],g,12);const t=new T.Mesh(new T.IcosahedronGeometry(.8,0),M('#4f9f45'));t.position.set(p[0],1.4,p[1]);g.add(t)});
-  h=mass(5.6,5,11.2,-9,2,'qqqq');parapet(5.6,5,11.2,h,-9,'#6a6866');gable(3.6,1.1,4.6,RR,11.6,h+.3,-9,g,Math.PI/2)})();
-// College of Law: brick U-shaped block around an entrance court with a green canopy
-// College of Law: tall brick tower with a white roof structure, stepped roof-garden wings to the east and a ribbed metal canopy towards Education I (faces order for mass(): north, east, south, west)
-(function(){const g=G('law',0),BR='#9f4a40',{mass,parapet,green,ST}=brickKit(g,BR,1.02);let h;
-  h=mass(7.4,6.4,-1.6,-.4,9,'wsbs');parapet(7.4,6.4,-1.6,h,-.4);box(4.6,1.1,3.2,'#eeeae2',-1.4,h,-.9,g);box(5,.14,3.6,'#f7f5f0',-1.4,h+1.1,-.9,g);for(let k=0;k<5;k++)box(.1,.7,3.4,'#dcdad4',-3.4+k,h+1.2,-.9,g);box(1.6,1.9,1.8,BR,1.2,h,1.6,g);box(1.8,.14,2,'#6a6f6c',1.2,h+1.9,1.6,g);
-  box(1.9,9*1.02+.9,2.2,BR,-5.9,0,-1.6,g);[2.2,4.4,6.6].forEach(y=>box(.5,.9,.08,'#39464f',-5.9,y,-.48,g));box(2.1,.14,2.4,ST,-5.9,9*1.02+.9,-1.6,g);
-  h=mass(4.4,5.6,4.3,-.2,5,'wwbp');parapet(4.4,5.6,4.3,h,-.2,'#9fae93');green(3.1,h,-1.4,3);green(3.3,h,1.2,2);
-  h=mass(3.2,4.6,8.1,.4,3,'wwbp');parapet(3.2,4.6,8.1,h,.4,'#9fae93');green(7.3,h,-.4,2);
-  h=mass(3,2.2,4.6,3.7,2,'pwbw');parapet(3,2.2,4.6,h,3.7,'#9fae93');green(4,h,3.6,2);
-  (()=>{const t=document.createElement('canvas');t.width=64;t.height=8;const x=t.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#b8bec3':'#d5dade';x.fillRect(k*8,0,8,8)}const tx=new T.CanvasTexture(t);tx.wrapS=T.RepeatWrapping;tx.repeat.set(5,1);
-    const r=new T.Mesh(new T.BoxGeometry(5.6,.16,4.2),new T.MeshLambertMaterial({map:tx}));r.position.set(-1.9,4.7,5);r.rotation.x=.1;r.castShadow=true;g.add(r);[[-4.4,3.2],[.6,3.2],[-4.4,6.8],[.6,6.8]].forEach(p=>box(.22,4.6,.22,'#8d9499',p[0],0,p[1],g))})();
-  box(3.4,.3,1.5,'#d9c9a8',-1.6,0,3.5,g);box(3,.25,1.4,BR,-1.6,2.3,3.5,g);[-2.9,-.3].forEach(x=>box(.3,2.3,.3,BR,x,0,4,g))})();
-// College of Education I: long four-storey brick bar under a raised solar roof, ending at the plain brick stair tower in the middle of the block
-(function(){const g=G('edu1',0),BR='#a14f43',{mass,parapet,ST}=brickKit(g,BR,1.2);let h;
-  h=mass(13,5.4,-.4,0,4,'wwww');parapet(13,5.4,-.4,h,0);
-  (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#5f7fa8';x.fillRect(0,0,64,64);x.fillStyle='#7f9cc0';x.fillRect(2,2,60,60);x.strokeStyle='#dfe6ee';x.lineWidth=2;x.strokeRect(1,1,62,62);x.fillStyle='rgba(255,255,255,.25)';x.fillRect(31,2,2,60);x.fillRect(2,31,60,2);
-    const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(9,3);const p=new T.Mesh(new T.BoxGeometry(9.6,.12,4.6),[M('#aab2b8'),M('#aab2b8'),new T.MeshLambertMaterial({map:tx}),M('#aab2b8'),M('#aab2b8'),M('#aab2b8')]);p.position.set(-1.6,h+1.25,-.1);p.rotation.x=.12;p.castShadow=true;g.add(p);
-    for(let k=0;k<5;k++)[-2,2].forEach(z=>box(.14,z<0?1.5:1,.14,'#8d9499',-6+k*2.2,h+.1,z,g))})();
-  box(1.6,.9,1.3,'#d3d6d6',4.6,h+.1,-1.2,g);box(1.2,.7,1,'#d3d6d6',4.8,h+.1,.9,g);
-  mass(2.8,6.2,7.5,-.2,5,'spsp');box(2.8,1,6.2,BR,7.5,6,-.2,g);box(3,.16,6.4,ST,7.5,7,-.2,g);box(2.4,.12,5.8,'#8f9590',7.5,7.1,-.2,g);
-  box(3.2,.25,1.6,'#d9c9a8',-.4,0,3.3,g);box(3.4,.22,1.5,BR,-.4,2.3,3.4,g);box(3.5,.08,1.6,ST,-.4,2.52,3.4,g);[-1.8,1].forEach(x=>box(.3,2.3,.3,BR,x,0,3.9,g));box(1.6,2,.1,'#2f3b44',-.4,.1,2.76,g)})();
-// College of Education II: the same bar carried east with roof terraces, rising to a cluster of flat-roofed brick towers at the east end
-(function(){const g=G('edu2',0),BR='#a14f43',{mass,parapet,green,ST}=brickKit(g,BR,1.2);let h;
-  h=mass(7.6,5.4,-3.2,.2,4,'wpbp');parapet(7.6,5.4,-3.2,h,.2,'#cfc9bc');green(-6,h,-1.2,3);box(2.2,.5,1.4,'#e8e4da',-3.4,h+.1,.6,g);
-  h=mass(6.4,7.6,3.8,-.9,5,'wwbp');parapet(6.4,7.6,3.8,h,-.9);
-  h=mass(3.4,3.6,2.6,-2.6,1,'ssss',6);parapet(3.4,3.6,2.6,h,-2.6,'#8f9590');
-  h=mass(2.6,3,5.4,.8,1,'ssss',6);parapet(2.6,3,5.4,h,.8,'#8f9590');
-  box(1.7,8.2,1.9,BR,.9,0,1.6,g);box(1.9,.16,2.1,ST,.9,8.2,1.6,g);box(1.6,7.6,1.8,BR,6.6,0,-4.2,g);box(1.8,.16,2,ST,6.6,7.6,-4.2,g);
-  h=mass(3,4.4,8.3,-1.6,3,'wwbp');parapet(3,4.4,8.3,h,-1.6,'#9fae93');green(7.6,h,-2.4,2);
-  box(4.4,.4,1.3,'#f29b2c',-2.6,2.2,3.5,g);[-4.5,-.7].forEach(x=>box(.3,2.2,.3,'#f29b2c',x,0,3.9,g));box(4.6,.2,1.4,'#d9c9a8',-2.6,0,3.55,g);
-  [[1.4,0,3.5,1],[2.1,.4,3.7,.7],[1.2,.9,3.5,.55]].forEach(q=>box(q[3],q[3]*.7,q[3],'#e3d3b4',q[0],q[1],q[2],g))})();
+  box(1.2,7.5,2.4,BR2,3.9,0,4,g);box(1.2,7.5,2.4,BR2,3.9,0,-5,g);cols(g,3,4.6,12.4,2.8,.28,'#f3f1ea');})();
+// Engineering II, the Innovation Building, the Practice Workshop and Management II, after the satellite view (north up; local x east, z south)
+(function(){const BR='#b5604c',BR2='#a8553f',RF='#d6d2c8',RF2='#c4c0b6',SOL='#2c4f86',BG='#d9d3c6',GL='#5d6f78',AT=(px,py)=>{const c=W(px,py),g=new T.Group();g.position.set(c[0],0,c[1]);scene.add(g);bgGroups.push(g);return g};
+  // sol: solar array with its long rows along z (v) or x (h)
+  const sol=(g,w,d,x,y,z)=>{box(w,.12,d,SOL,x,y,z,g);const v=d>w,n=Math.max(2,Math.round((v?d:w)/1.6));for(let k=1;k<n;k++)v?box(w,.14,.06,'#9fb4cf',x,y,z-d/2+k*d/n,g):box(.06,.14,d,'#9fb4cf',x-w/2+k*w/n,y,z,g)};
+  const kit=(g,x,y,z)=>{box(1.1,.6,.9,'#cfd3d6',x,y,z,g);cyl(.3,.3,.6,'#b9bdc0',x+1,y,z,g,10)},roof=(g,w,d,x,y,z,c=RF)=>{box(w+.3,.25,d+.3,'#a9a59b',x,y,z,g);box(w-.5,.1,d-.5,c,x,y+.25,z,g)};
+  const tree=(g,x,z,r=1.3,c='#4f9f45')=>{cyl(.15,.19,1.9,'#6b5138',x,0,z,g,6);const t=new T.Mesh(new T.IcosahedronGeometry(r,0),M(c));t.position.set(x,2.9,z);t.castShadow=true;g.add(t)};
+  // Engineering II: one long bar by the road with solar from end to end; on its west side two ring-shaped blocks, each round a court with a round hall, joined by a middle block
+  (()=>{const g=AT(1496,479);block(2.7,5.8,34,BR,2.95,0,0,g,4,'#e9dccb');roof(g,2.7,34,2.95,5.8,0);sol(g,1.9,32,2.95,6.18,0);
+    [-1,1].forEach(e=>{const z0=e*9.6;block(1.7,5.4,13,BR,-3.45,0,z0,g,4,'#e9dccb');roof(g,1.7,13,-3.45,5.4,z0);if(e>0)sol(g,1.1,9,-3.45,5.78,z0);else kit(g,-3.7,5.75,z0+3);
+      [-1,1].forEach(q=>{block(4.4,5.4,1.9,BR2,-.6,0,z0+q*5.55,g,4,'#e9dccb');roof(g,4.4,1.9,-.6,5.4,z0+q*5.55)});
+      box(4.3,.1,9.2,'#b9b5aa',-.45,0,z0,g).castShadow=false;cyl(1.25,1.25,3.6,'#c9c5ba',-.6,0,z0-.4,g,18);cyl(1.4,1.4,.22,'#8f9499',-.6,3.6,z0-.4,g,18);cyl(.5,.5,.3,'#b9bdc0',-.6,3.82,z0-.4,g,10);
+      box(3.4,6.6,3.4,BR,-2.4,0,e*15.3,g);roof(g,3.4,3.4,-2.4,6.6,e*15.3,'#e6dcc6');kit(g,-2.8,6.95,e*15.3);
+      [3,-3].forEach(dz=>{box(1.1,3.4,1.4,BR2,-4.75,0,z0+dz,g);box(1.3,.2,1.6,'#a9a59b',-4.75,3.4,z0+dz,g)})});
+    block(6,6.4,5.4,BR,-1.3,0,0,g,4,'#e9dccb');roof(g,6,5.4,-1.3,6.4,0);kit(g,-2.4,6.75,-1);box(1.6,.5,1.6,'#a6cf8f',-.2,6.7,1.2,g)})();
+  // Innovation Building: a square of wings round a low flat-roofed hall, with a tree court on the east side
+  (()=>{const g=AT(1549,484);block(4.6,6,13.2,BG,-5.7,0,-1.4,g,4,GL);roof(g,4.6,13.2,-5.7,6,-1.4);sol(g,3.6,10.6,-5.7,6.38,-.4);kit(g,-6.2,6.35,-7.2);
+    block(11.4,6,4.3,BG,-2.3,0,5.85,g,4,GL);roof(g,11.4,4.3,-2.3,6,5.85);sol(g,9.6,3.2,-2.9,6.38,5.85);kit(g,-7,6.35,6.6);
+    block(8,6,6.4,BG,4,0,-4.8,g,4,GL);roof(g,8,6.4,4,6,-4.8);sol(g,6.6,4.8,4.3,6.38,-4.6);box(3.2,6.6,3.2,BG,-1.6,0,-6.4,g);roof(g,3.2,3.2,-1.6,6.6,-6.4,'#bdb9ae');
+    box(6.6,4.6,7.2,'#cfc9bb',-.1,0,-.1,g);roof(g,6.6,7.2,-.1,4.6,-.1,'#c9bfae');[-3.2,3.2].forEach(dz=>box(4.2,.3,.8,'#7fc4c0',.2,4.95,-.1+dz,g));for(let k=1;k<4;k++)box(6,.05,.05,'#a79f8f',-.1,4.98,-3.7+k*1.8,g);
+    block(4.8,6.6,5.2,BG,5.6,0,5.4,g,4,GL);roof(g,4.8,5.2,5.6,6.6,5.4,'#bdb9ae');kit(g,5,6.95,6.4);
+    box(4.6,.12,4.2,'#a6e08a',5.5,0,.5,g).castShadow=false;[[4.4,-.4],[6.4,.2],[5.2,1.6],[7,1.7]].forEach((q,k)=>tree(g,q[0],q[1],1.15+k%2*.25,k%2?'#3f8f48':'#4f9f45'))})();
+  // Practice Workshop: three low sheds in a row east of the Innovation Building
+  (()=>{const g=AT(1584,482);block(4.4,4,4.2,BG,.2,0,-4.7,g,2,GL);roof(g,4.4,4.2,.2,4,-4.7);sol(g,3.4,3.2,.2,4.38,-4.7);block(3.6,4.4,3.4,BG,-.9,0,-.6,g,2,GL);roof(g,3.6,3.4,-.9,4.4,-.6,'#bdb9ae');
+    block(4.4,4,4.6,BG,.2,0,3.6,g,2,GL);roof(g,4.4,4.6,.2,4,3.6);sol(g,3.4,3.6,.2,4.38,3.6);box(3.2,3.2,2.6,'#e4e0d2',-1.2,0,7.4,g);roof(g,3.2,2.6,-1.2,3.2,7.4,'#e9e6da')})();
+  // Management II: one long bar south of the Innovation Building, solar along the roof, a square block at the east end
+  (()=>{const g=AT(1551,520);block(11.6,5.6,3.6,BR2,-1.6,0,.2,g,4,'#e9dccb');roof(g,11.6,3.6,-1.6,5.6,.2);sol(g,10,2.5,-1.4,5.98,.2);box(2.4,6.2,4.2,BR,-7.2,0,-.1,g);roof(g,2.4,4.2,-7.2,6.2,-.1,'#bdb9ae');
+    block(3.8,6.2,4.4,BR,5.9,0,-.1,g,4,'#e9dccb');roof(g,3.8,4.4,5.9,6.2,-.1,'#bdb9ae');kit(g,5.4,6.55,.4);box(11.6,.5,.5,'#d8c9a8',-1.6,2.9,2.2,g);[-6,-2,2].forEach(x=>tree(g,x,-3.4,1.1,'#3f8f48'))})();
+  // Management II car park
+  rectAt(1597,518,5.6,3.2,'#9aa1a7');(function(){for(let k=0;k<7;k++){const p=W(1586+k*3.7,518),m=new T.Mesh(new T.PlaneGeometry(.1,4.2),new T.MeshBasicMaterial({color:'#ffffff'}));m.rotation.x=-Math.PI/2;m.position.set(p[0],.085,p[1]);scene.add(m)}})();
+})();
+
+// College of Science I and II, after the satellite view (north up; local x east, z south).
+// West to east: Science II (a long tall bar with a courtyard block on its east side), a car park, then Science I (the square Physics block round a low hall, joined at its north-east corner to the long tall bar beside Chung-Cheng Blvd). The Earthquake Science Education Hall stands south of the Physics block, reached by a covered walk from Science II.
+(function(){const SOL='#2c4f86',TER='#b98a72',RFD='#6f5a50',RFG='#8a8d88';
+  const AT=(px,py)=>{const c=W(px,py),g=new T.Group();g.position.set(c[0],0,c[1]);scene.add(g);bgGroups.push(g);return g};
+  const sol=(g,w,d,x,y,z)=>{box(w,.12,d,SOL,x,y,z,g);const v=d>w,n=Math.max(2,Math.round((v?d:w)/1.5));for(let k=1;k<n;k++)v?box(w,.14,.06,'#9fb4cf',x,y,z-d/2+k*d/n,g):box(.06,.14,d,'#9fb4cf',x-w/2+k*w/n,y,z,g)};
+  const tree=(g,x,z,r=1.2,c='#4f9f45')=>{cyl(.15,.19,1.8,'#6b5138',x,0,z,g,6);const t=new T.Mesh(new T.IcosahedronGeometry(r,0),M(c));t.position.set(x,2.7,z);t.castShadow=true;g.add(t)};
+  const pots=(g,x,y,z,n)=>{for(let k=0;k<n;k++){box(.5,.3,.5,'#d9cdb4',x+k*1.1,y,z+(k%2)*.7,g);const b=new T.Mesh(new T.IcosahedronGeometry(.3,0),M(k%2?'#4f9f45':'#3f8f48'));b.position.set(x+k*1.1,y+.5,z+(k%2)*.7);g.add(b)}};
+  // ---- Science II ----
+  (()=>{const g=AT(1122,464),BR='#8f4436',k=brickKit(g,BR,1.2,true);let h;
+    // the long bar: seven storeys of dark brick, stepped roof blocks along the west side, a solar strip along the east
+    h=k.mass(4.4,26,0,0,7,'qqqq');k.parapet(4.4,26,0,h,0,RFD);sol(g,1.3,20,1.1,h+.3,-1.4);for(let i=0;i<5;i++){box(1.7,.9,2.6,BR,-1,h,-10.4+i*4.6,g);box(1.9,.14,2.8,'#5f4a42',-1,h+.9,-10.4+i*4.6,g)}
+    [-12.2,12.2].forEach(z=>{const t=k.mass(3.2,2.6,-.4,z,8,'ssss');k.parapet(3.2,2.6,-.4,t,z,RFD)});
+    // courtyard block on the east side of the north half: three wings with solar roofs round a planted court
+    const cx=9.4,cz=-9.7;h=k.mass(14.4,3,cx,cz-4.6,4,'qqqq');k.parapet(14.4,3,cx,h,cz-4.6,RFG);sol(g,11.6,1.9,cx+.4,h+.4,cz-4.6);
+    h=k.mass(14.4,3,cx,cz+4.6,4,'qqqq');k.parapet(14.4,3,cx,h,cz+4.6,RFG);sol(g,11.6,1.9,cx+.4,h+.4,cz+4.6);
+    h=k.mass(3.2,6.2,cx+5.6,cz,4,'qqqq');k.parapet(3.2,6.2,cx+5.6,h,cz,RFG);sol(g,2,4.6,cx+5.6,h+.4,cz);
+    box(9,.12,6.2,'#84c76a',cx-1.6,0,cz,g).castShadow=false;[[cx-4,cz-1],[cx-1,cz+1.2],[cx+1.6,cz-1.2]].forEach((q,i)=>tree(g,q[0],q[1],1.1+i%2*.2,i%2?'#3f8f48':'#4f9f45'));box(1.6,.5,1.2,'#e9e9e4',cx-2.6,.1,cz+1.6,g);
+    // brown stepped terrace at the south end, and the covered walk leading east
+    h=k.mass(5,4.4,4.6,10.6,2,'qqqq');k.parapet(5,4.4,4.6,h,10.6,TER);pots(g,3,h+.1,9.6,3);h=k.mass(3.4,3.2,8.6,11.2,1,'qqqq');k.parapet(3.4,3.2,8.6,h,11.2,TER);
+    box(15.6,.22,1.7,'#e2c9b6',17.6,2.6,9.4,g);box(15.6,.1,1.7,'#d9c9b4',17.6,.06,9.4,g).castShadow=false;for(let i=0;i<6;i++)[-.7,.7].forEach(dz=>{box(.24,2.6,.24,'#c9b29e',10.6+i*2.8,0,9.4+dz,g).userData.noSolid=true})})();
+  // car park between the two colleges, and the bridge that joins them above it
+  rectAt(1174.5,436,2.4,5.6,'#9aa1a7');(function(){for(let k=0;k<7;k++){const p=W(1174.5,424+k*4),m=new T.Mesh(new T.PlaneGeometry(4,.1),new T.MeshBasicMaterial({color:'#ffffff'}));m.rotation.x=-Math.PI/2;m.position.set(p[0],.085,p[1]);scene.add(m)}})();
+  (()=>{const g=AT(1174.5,452),k=brickKit(g,'#a64f3d',1.2,true);const h=k.mass(5.2,2.4,0,0,2,'qpqp',2.8);k.parapet(5.2,2.4,0,h,0,RFG);[-2.2,2.2].forEach(x=>[-.9,.9].forEach(z=>box(.4,2.8,.4,'#a64f3d',x,0,z,g)))})();
+  // ---- Science I ----
+  (()=>{const g=G('sci',0),BR='#b4543f',k=brickKit(g,BR,1.2,true);let h;   // origin at the middle of the Physics block
+    // Physics: a square of four wings with solar roofs round a low flat-roofed hall
+    [[0,-6,18,3.8],[0,6,18,3.8]].forEach(q=>{h=k.mass(q[2],q[3],q[0],q[1],4,'qqqq');k.parapet(q[2],q[3],q[0],h,q[1],'#d9d4c6');sol(g,15,2.6,q[0]-.4,h+.4,q[1])});
+    [[-7.1,0,3.8,8.2],[7.1,0,3.8,8.2]].forEach((q,i)=>{h=k.mass(q[2],q[3],q[0],q[1],4,'pqpq');k.parapet(q[2],q[3],q[0],h,q[1],'#d9d4c6');if(!i)sol(g,2.6,6.4,q[0],h+.4,q[1]);else{box(2,1.1,2,BR,q[0],h,-2,g);box(2.2,.14,2.2,'#6a6f6c',q[0],h+1.1,-2,g)}});
+    box(10.4,2.9,8.2,'#b9b3a6',0,0,0,g);box(10.6,.2,8.4,'#a39f93',0,2.9,0,g);box(9.6,.1,7.4,'#9aa594',0,3.1,0,g);box(3.4,.14,3,'#d9d6c8',2.6,3.16,1.6,g);box(3,.5,1.4,'#c9cdd0',-2.4,3.1,-1.8,g);
+    // link to the long bar at the north-east corner
+    h=k.mass(3.6,3.4,10.6,-5.2,4,'qpqp');k.parapet(3.6,3.4,10.6,h,-5.2,RFG);
+    // the long bar beside the boulevard: seven storeys, planted strip and solar along the roof, brown terraces stepping down at the south end
+    const bx=14.9,bz=5.9;h=k.mass(5,27.6,bx,bz,7,'qqqq');k.parapet(5,27.6,bx,h,bz,'#9aa594');box(1.4,.14,22,'#7fb36c',bx-1.3,h+.1,bz-1,g);sol(g,1.9,22,bx+1,h+.3,bz+1.4);
+    [[-12.6,3.2,3],[12.6,3.2,3]].forEach(q=>{const t=k.mass(3.4,q[2],bx-.4,bz+q[0],8,'ssss');k.parapet(3.4,q[2],bx-.4,t,bz+q[0],'#6a6866')});box(2.4,1.5,2.2,'#f1f1ee',bx-.6,h+.1,bz-6,g);box(2.6,.12,2.4,'#dcdcd8',bx-.6,h+1.6,bz-6,g);
+    h=k.mass(4.4,4.4,bx+.3,bz+16,3,'qqqq');k.parapet(4.4,4.4,bx+.3,h,bz+16,TER);pots(g,bx-.8,h+.1,bz+15.2,2);h=k.mass(3.4,2.6,bx+.6,bz+19.4,1,'qqqq');k.parapet(3.4,2.6,bx+.6,h,bz+19.4,TER);
+    // entrance porch on tall brick columns facing the boulevard
+    [[bx+3.2,bz-2],[bx+3.2,bz+2],[bx+5,bz-2],[bx+5,bz+2]].forEach(q=>{box(.5,2.8,.5,BR,q[0],0,q[1],g);box(.62,.16,.62,k.ST,q[0],2.64,q[1],g)});h=k.mass(2.6,5.2,bx+3.8,bz,1,'pqpp',2.8);k.parapet(2.6,5.2,bx+3.8,h,bz,'#6a6866');box(2.8,.14,5.4,k.ST,bx+3.8,2.8,bz,g);
+    box(2.6,.14,6,'#b9b3a8',bx+4.2,0,bz,g).castShadow=false})();
+  // ---- Earthquake Science Education Hall: a long low grey-roofed block south of the Physics block ----
+  (()=>{const g=AT(1209,491.5),k=brickKit(g,'#a65a48',1.25,true);const h=k.mass(16,5.6,0,0,2,'qqqq');k.parapet(16,5.6,0,h,0,'#8f8b80');box(5.6,.5,.9,'#c9cdd0',-1,h+.1,-.4,g);for(let i=0;i<6;i++)box(.1,.56,.9,'#8f9499',-3.4+i*.95,h+.1,-.4,g);box(1.6,1,1.4,'#a65a48',-6.6,h,1.4,g);box(1.8,.14,1.6,'#6a6f6c',-6.6,h+1,1.4,g);
+    box(3,.14,2.4,'#d9a892',9.2,0,1.2,g).castShadow=false})();
+})();
+
+// College of Law, Education I and Education II, after the satellite view (north up; local x east, z south).
+// Law and Education I mirror each other across a paved plaza: each is an L of two solar-roofed bars (one along Chung-Cheng Blvd) with brown roof terraces stepping down inside the L. Education II stands east of Education I.
+(function(){const SOL='#2c4f86',TER='#b98a72',TER2='#a97a64',GRY='#8f918c';
+  const sol=(g,w,d,x,y,z)=>{box(w,.12,d,SOL,x,y,z,g);const v=d>w,n=Math.max(2,Math.round((v?d:w)/1.5));for(let k=1;k<n;k++)v?box(w,.14,.06,'#9fb4cf',x,y,z-d/2+k*d/n,g):box(.06,.14,d,'#9fb4cf',x-w/2+k*w/n,y,z,g)};
+  const pots=(g,x,y,z,n)=>{for(let k=0;k<n;k++){box(.5,.3,.5,'#d9cdb4',x+k*1.1,y,z+(k%2)*.7,g);const b=new T.Mesh(new T.IcosahedronGeometry(.3,0),M(k%2?'#4f9f45':'#3f8f48'));b.position.set(x+k*1.1,y+.5,z+(k%2)*.7);g.add(b)}};
+  // one L: sg=1 has the cross bar on the north side (Law), sg=-1 on the south side (Education I); F floor height, n floors of the boulevard bar
+  const L=(id,sg,BR,F,n)=>{const g=G(id,0),{mass,parapet,ST}=brickKit(g,BR,F);let h;const Z=z=>-sg*z;   // Z(): distance towards the cross-bar side
+    h=mass(4.2,8,-8.4,0,n,'wwww');parapet(4.2,8,-8.4,h,0);sol(g,3,4.8,-8.4,h+.5,Z(1.2));for(let k=0;k<3;k++)[-1.3,1.3].forEach(dx=>box(.12,.5,.12,'#8d9499',-8.4+dx,h,Z(1.2)-2+k*2,g));
+    box(2.2,1.5,1.9,BR,-8.9,h,Z(-2.9),g);box(2.4,.16,2.1,'#6a6f6c',-8.9,h+1.5,Z(-2.9),g);box(1,.6,.8,'#d3d6d6',-7.2,h+.1,Z(-3.1),g);
+    h=mass(14.6,3,1,Z(2.5),n-1,'wwww');parapet(14.6,3,1,h,Z(2.5));sol(g,11.4,2,.2,h+.5,Z(2.5));for(let k=0;k<5;k++)[-.8,.8].forEach(dz=>box(.12,.5,.12,'#8d9499',-5+k*2.6,h,Z(2.5)+dz,g));box(2,1.3,2.2,BR,7.2,h,Z(2.5),g);box(2.2,.16,2.4,'#6a6f6c',7.2,h+1.3,Z(2.5),g);
+    // roof terraces stepping down away from the corner, with planters and a dark light well
+    [[5.2,-3.7,n-3,TER],[4.6,1.2,n-4,TER2],[3.6,5.3,n-5,TER]].forEach((q,k)=>{if(q[2]<1)return;const hh=mass(q[0],5,q[1],Z(-1.5),q[2],'wwww');parapet(q[0],5,q[1],hh,Z(-1.5),q[3]);pots(g,q[1]-q[0]/2+.8,hh+.1,Z(-1.5)-1.2,3-k>1?3:2);
+      if(!k){box(2,.5,2,BR,q[1]-.4,hh+.1,Z(-.4),g);[-.45,.45].forEach(dx=>[-.45,.45].forEach(dz=>box(.75,.1,.75,'#2f3b44',q[1]-.4+dx,hh+.6,Z(-.4)+dz,g)))}});
+    return{g,mass,parapet,ST,Z}};
+  // College of Law: the taller L
+  (()=>{const {g,ST}=L('law',1,'#9f4a40',1.02,8);
+    box(3.6,.25,1.4,'#d9c9a8',-4,0,4.2,g);box(3.4,.22,1.5,'#9f4a40',-4,2.3,4.2,g);box(3.5,.08,1.6,ST,-4,2.52,4.2,g);[-5.4,-2.6].forEach(x=>box(.3,2.3,.3,'#9f4a40',x,0,4.7,g))})();
+  // College of Education I: a narrow bar along the boulevard at the north, a much deeper bar across the south (solar on its west two thirds, grey roofs with small blocks at the east end), chequered brown terraces with an octagonal planter inside the corner
+  (()=>{const g=G('edu1',0),BR='#a14f43',F=1.2,{mass,parapet,ST}=brickKit(g,BR,F);let h;
+    h=mass(3.6,4.4,-8.7,-1.8,5,'wwww');parapet(3.6,4.4,-8.7,h,-1.8);sol(g,2.5,2.9,-8.7,h+.5,-1.2);box(2.6,1.2,1.2,BR,-8.9,h,-3.3,g);box(2.8,.16,1.4,'#6a6f6c',-8.9,h+1.2,-3.3,g);
+    h=mass(19,3.7,-1,2.2,5,'wwww');parapet(19,3.7,-1,h,2.2);sol(g,11.6,2.7,-4.2,h+.5,2.2);for(let k=0;k<5;k++)[-1.1,1.1].forEach(dz=>box(.12,.5,.12,'#8d9499',-9+k*2.4,h,2.2+dz,g));
+    box(5.4,.12,3.2,GRY,5.5,h+.06,2.2,g);box(1.5,.9,1.3,BR,4.4,h,2.9,g);box(1.7,.14,1.5,'#6a6f6c',4.4,h+.9,2.9,g);box(1.6,.7,1.2,BR,6.6,h,1.6,g);box(1.8,.14,1.4,'#6a6f6c',6.6,h+.7,1.6,g);
+    const ck=(()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#b98470';x.fillRect(0,0,64,64);x.fillStyle='#d4a892';x.fillRect(4,4,56,56);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;return tx})();
+    const terr=(w,d,x,z,fl)=>{const hh=mass(w,d,x,z,fl,'wwww');parapet(w,d,x,hh,z,TER);const t=ck.clone();t.needsUpdate=true;t.repeat.set(Math.round(w/1.1),Math.round(d/1.1));const m=new T.Mesh(new T.PlaneGeometry(w-.5,d-.5),new T.MeshLambertMaterial({map:t}));m.rotation.x=-Math.PI/2;m.position.set(x,hh+.12,z);g.add(m);return hh};
+    h=terr(6.2,4.2,-3.7,-1.9,3);box(1.3,.3,1.3,'#2f3b44',-5.7,h+.1,-2.6,g);pots(g,-4.2,h+.12,-3.2,4);pots(g,-3.6,h+.12,-.9,3);
+    h=terr(4.4,4.2,1.6,-1.9,2);cyl(1.5,1.5,.45,'#c9a48f',1.9,h+.1,-2,g,8);cyl(1.05,1.05,.2,'#d9c3a8',1.9,h+.55,-2,g,8);for(let k=0;k<6;k++){const a=k/6*6.283;box(.22,.16,.9,'#efe6d6',1.9+Math.cos(a)*.55,h+.76,-2+Math.sin(a)*.55,g).rotation.y=-a+Math.PI/2}
+    box(3.2,.14,3.6,'#7fb36c',5.6,0,-1.6,g).castShadow=false;[[5,-2.4],[6.3,-1]].forEach(q=>{cyl(.14,.18,1.7,'#6b5138',q[0],0,q[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(1,0),M('#3f8f48'));t.position.set(q[0],2.5,q[1]);t.castShadow=true;g.add(t)})})();
+  // plaza between Law and Education I: brown chequered paving stepping down at the east end, a square bed with a stone sculpture in the middle
+  (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#b98470';x.fillRect(0,0,64,64);x.fillStyle='#d4a892';x.fillRect(4,4,56,56);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(10,2);
+    const c=W(1318,443),p=new T.Mesh(new T.PlaneGeometry(19,3.6),new T.MeshLambertMaterial({map:tx}));p.rotation.x=-Math.PI/2;p.position.set(c[0],.09,c[1]);p.receiveShadow=true;scene.add(p);
+    const f=new T.Group();f.position.set(c[0]+.5,0,c[1]);scene.add(f);bgGroups.push(f);box(1.9,.3,1.9,'#c9b9a4',0,0,0,f);box(1.5,.1,1.5,'#a8b59a',0,.3,0,f);[[0,0,.5],[.4,.3,.3],[-.4,-.2,.34]].forEach(q=>{const b=new T.Mesh(new T.IcosahedronGeometry(q[2],0),M('#d9d2c2'));b.position.set(q[0],.55+q[2]*.5,q[1]);f.add(b)});
+    for(let k=0;k<3;k++)box(.45,.08,3.6,'#c79a86',10.1+k*.45,.2-k*.07,0,f)})();
+  // College of Education II: a square hall whose grey roof folds along one diagonal, a long bar on the east side (grey roof, solar arrays, a green strip along its east edge), a lower block across the south, small courts to the south-west and the barrel-roofed link from Education I
+  (()=>{const g=G('edu2',0),BR='#a14f43',{mass,parapet,green,ST}=brickKit(g,BR,1.2);let h;
+    h=mass(5.6,5.6,-2.4,-1.9,4,'wwww');box(5.9,.2,5.9,ST,-2.4,h,-1.9,g);
+    (()=>{const a=2.85,r=1.1,ge=new T.BufferGeometry(),P=[[-a,r,-a],[a,0,-a],[a,r,a],[-a,0,a]],v=[];[[0,3,2],[0,2,1],[0,1,2],[0,2,3]].forEach(t=>t.forEach(i=>v.push(...P[i])));ge.setAttribute('position',new T.Float32BufferAttribute(v,3));ge.computeVertexNormals();
+      const m=new T.Mesh(ge,new T.MeshLambertMaterial({color:GRY,side:T.DoubleSide}));m.position.set(-2.4,h+.2,-1.9);m.castShadow=true;g.add(m);[[a,-a],[-a,a]].forEach(q=>box(.01,.01,.01,GRY,-2.4+q[0],h,q[1]-1.9,g));
+      [[-a,-a,r],[a,a,r]].forEach(q=>box(.25,q[2],.25,BR,-2.4+q[0]*.98,h+.2,-1.9+q[1]*.98,g))})();
+    h=mass(3.6,9.6,3.9,-.2,5,'wwww');parapet(3.6,9.6,3.9,h,-.2,'#8a8d88');[[-3,1.8],[-.6,2],[2,2.2]].forEach(q=>sol(g,1.3,q[1],3.5,h+.3,q[0]));box(.7,.12,8.8,'#7fb36c',5.2,h+.1,-.2,g);box(1.6,.7,1.2,'#b9bdc0',3.2,h+.1,3.6,g);box(1.8,1.4,1.8,BR,3.9,h,-4.1,g);box(2,.16,2,'#6a6f6c',3.9,h+1.4,-4.1,g);
+    h=mass(7,2.8,-1.4,3.7,3,'wwww');parapet(7,2.8,-1.4,h,3.7,'#8a8d88');box(1.6,.8,1.3,BR,-.2,h,3.6,g);box(1.8,.14,1.5,'#6a6f6c',-.2,h+.8,3.6,g);box(1.2,.5,1,'#b9bdc0',-3,h+.1,3.9,g);
+    h=mass(2,1.9,-4.2,1.7,2,'wwww');parapet(2,1.9,-4.2,h,1.7,'#d9cdb4');h=mass(1.7,1.6,-2.2,1.6,1,'wwww');parapet(1.7,1.6,-2.2,h,1.6,'#d9cdb4');
+    (()=>{const c=new T.Mesh(new T.CylinderGeometry(.75,.75,4.6,14,1,false,0,Math.PI),M('#b9c0c6'));c.rotation.z=Math.PI/2;c.rotation.x=Math.PI/2;c.position.set(-7.6,3.2,2.4);c.castShadow=true;g.add(c);box(4.6,1.4,1.5,BR,-7.6,1.8,2.4,g)})();
+    box(4.4,.4,1.3,'#f29b2c',3.9,2.2,5.25,g);[2.1,5.7].forEach(x=>box(.3,2.2,.3,'#f29b2c',x,0,5.65,g));box(4.6,.2,1.4,'#d9c9a8',3.9,0,5.3,g);box(2.2,.9,.8,'#f3f1ea',6.4,0,2.6,g)})();
+})();
 // red-brick paving on the boulevard north of the fountain: brick courses with grey bands and paler diamonds
 (function(){const t=document.createElement('canvas');t.width=t.height=128;const x=t.getContext('2d');x.fillStyle='#cd7f6e';x.fillRect(0,0,128,128);x.fillStyle='rgba(110,40,30,.16)';for(let r=0;r<16;r++){x.fillRect(0,r*8+7,128,1);for(let k=0;k<8;k++)x.fillRect(k*16+(r%2?8:0),r*8,1,7)}
   x.fillStyle='#e2a595';x.beginPath();x.moveTo(64,22);x.lineTo(104,64);x.lineTo(64,106);x.lineTo(24,64);x.closePath();x.fill();x.fillStyle='#d6cfc5';x.fillRect(0,0,128,7);x.fillRect(0,0,6,128);x.fillRect(122,0,6,128);
   const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(1,8);[[404,529,8],[627,790,11]].forEach(q=>{const a=W(1280,q[0]),b=W(1280,q[1]),t2=tx.clone();t2.needsUpdate=true;t2.repeat.set(1,q[2]);const m=new T.Mesh(new T.PlaneGeometry(6,b[1]-a[1]),new T.MeshLambertMaterial({map:t2}));m.rotation.x=-Math.PI/2;m.position.set(a[0],.057,(a[1]+b[1])/2);m.receiveShadow=true;scene.add(m)})})();
-rectAt(1366,420,5,5,'#9aa1a7');rectAt(1450,464,10.5,3,'#9aa1a7');(function(){for(let k=0;k<10;k++){const p=W(1426+k*5.4,464),m=new T.Mesh(new T.PlaneGeometry(.1,4.6),new T.MeshBasicMaterial({color:'#ffffff'}));m.rotation.x=-Math.PI/2;m.rotation.z=.35;m.position.set(p[0],.085,p[1]);scene.add(m)}})();(()=>{const p=W(1298,710),g=new T.Group();g.position.set(p[0],0,p[1]);g.rotation.y=-Math.PI/2;g.scale.setScalar(1.25);scene.add(g);
+rectAt(1371,427,4.6,3.4,'#9aa1a7');(function(){for(let k=0;k<8;k++){const p=W(1362+k*2.7,427),m=new T.Mesh(new T.PlaneGeometry(.1,3.6),new T.MeshBasicMaterial({color:'#ffffff'}));m.rotation.x=-Math.PI/2;m.position.set(p[0],.085,p[1]);scene.add(m)}})();rectAt(1450,464,10.5,3,'#9aa1a7');(function(){for(let k=0;k<10;k++){const p=W(1426+k*5.4,464),m=new T.Mesh(new T.PlaneGeometry(.1,4.6),new T.MeshBasicMaterial({color:'#ffffff'}));m.rotation.x=-Math.PI/2;m.rotation.z=.35;m.position.set(p[0],.085,p[1]);scene.add(m)}})();(()=>{const p=W(1298,710),g=new T.Group();g.position.set(p[0],0,p[1]);g.rotation.y=-Math.PI/2;g.scale.setScalar(1.25);scene.add(g);
   box(3.4,.3,2.6,'#d9d6cf',0,0,0,g);const sl=box(2.7,.32,1.8,'#17191d',0,.55,.05,g);sl.rotation.x=.42;
   const cv=document.createElement('canvas');cv.width=270;cv.height=180;const c=cv.getContext('2d');c.fillStyle='#17191d';c.fillRect(0,0,270,180);c.fillStyle='#e9b84a';c.font='bold 26px "Noto Serif TC","PMingLiU","Noto Sans TC",serif';c.textAlign='center';c.fillText('學 術 自 由',135,36);
   [[30,210],[30,210],[30,210],[30,210],[30,150],[120,120]].forEach((q,k)=>{for(let x=q[0];x<q[0]+q[1];x+=9)c.fillRect(x,54+k*19,6,9)});
@@ -1038,14 +1117,14 @@ rectAt(1366,420,5,5,'#9aa1a7');rectAt(1450,464,10.5,3,'#9aa1a7');(function(){for
 (function(){const g=G('qing',0);disc(5.2,'#6fb347',0,.09,0,g);(()=>{const r=new T.Group();r.position.set(3.4,0,3);r.rotation.y=.75;r.scale.setScalar(1.45);g.add(r);const st=new T.MeshLambertMaterial({color:'#b9b6ae',flatShading:true});
     [[0,.55,0,2.1,.95,1.2],[-1.2,.4,.15,1.1,.7,.9],[1.3,.35,-.1,.9,.6,.8]].forEach(q=>{const m=new T.Mesh(new T.DodecahedronGeometry(1,0),st);m.position.set(q[0],q[1],q[2]);m.scale.set(q[3],q[4],q[5]);m.rotation.set(q[0],q[0]*2+.4,.2);m.castShadow=m.receiveShadow=true;r.add(m)});
     const cv=document.createElement('canvas');cv.width=256;cv.height=128;const c=cv.getContext('2d');c.font='bold 96px "Noto Serif TC","PMingLiU","Noto Sans TC",serif';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#7a4a22';c.fillText('園',70,68);c.fillText('清',190,68);c.fillStyle='#c98a4a';c.fillText('園',66,64);c.fillText('清',186,64);
-    const t=new T.Mesh(new T.PlaneGeometry(2.3,1.15),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,alphaTest:.35}));const face=new T.Mesh(new T.BoxGeometry(2.7,1.45,.7),st);face.rotation.x=-.5;face.position.set(0,.85,.8);face.castShadow=true;r.add(face);t.position.set(0,0,.36);face.add(t);
+    const t=new T.Mesh(new T.PlaneGeometry(2.3,1.15),new T.MeshBasicMaterial({map:new T.CanvasTexture(cv),transparent:true,alphaTest:.35}));const face=new T.Mesh(new T.BoxGeometry(2.7,1.45,.7),st);face.rotation.x=-.22;face.position.set(0,1.05,.95);face.castShadow=true;r.add(face);t.position.set(0,0,.36);face.add(t);
     [[-2.6,.5,1.6],[2.4,.45,1.3],[-1.9,.4,-1.4]].forEach(q=>{const b=new T.Mesh(new T.IcosahedronGeometry(.7,0),M('#7fb646'));b.position.set(q[0],q[1],q[2]);b.castShadow=true;r.add(b)})})();
   box(.9,3,.9,'#5a5f60',.2,0,0,g);box(.9,3,.9,'#5a5f60',1.6,0,0,g);box(3.2,.5,1,'#5a5f60',.9,3,0,g);
   const a=new T.Mesh(new T.TorusGeometry(1,.38,8,14,Math.PI),M('#4f5455'));a.position.set(.9,3.5,0);a.castShadow=true;g.add(a)})();
-// Lake: arched white bridge and black swans
+// Lake: arched white bridge and two white swans
 (function(){const g=G('lake',0);const a=new T.Mesh(new T.TorusGeometry(4.4,.5,8,24,Math.PI),M(WHITE));a.scale.set(1,.9,2.2);a.rotation.y=Math.PI/2;a.position.set(0,LAKE_Y,0);a.castShadow=true;g.add(a);
   [[-1.2,-4],[1.2,-4],[-1.2,4],[1.2,4]].forEach(p=>{cyl(.07,.07,1.6,'#3b4a5a',p[0],.3,p[1],g,6);const b=new T.Mesh(new T.SphereGeometry(.2,8,6),new T.MeshBasicMaterial({color:'#ffd766'}));b.position.set(p[0],2,p[1]);g.add(b)});
-  [[14,1],[16,2.6],[30,3],[68,-2],[71,0]].forEach((p,i)=>{const s=new T.Mesh(new T.SphereGeometry(.42,8,6),M(i<3?'#2b2f33':'#f4f4f0'));s.scale.set(1.5,.8,1);s.position.set(p[0],LAKE_Y+.25,p[1]);g.add(s);cyl(.1,.1,.6,i<3?'#2b2f33':'#f4f4f0',p[0]+.5,LAKE_Y+.3,p[1],g,6)})})();
+  [[68,-2],[71,0]].forEach((p,i)=>{i+=3;const s=new T.Mesh(new T.SphereGeometry(.42,8,6),M(i<3?'#2b2f33':'#f4f4f0'));s.scale.set(1.5,.8,1);s.position.set(p[0],LAKE_Y+.25,p[1]);g.add(s);cyl(.1,.1,.6,i<3?'#2b2f33':'#f4f4f0',p[0]+.5,LAKE_Y+.3,p[1],g,6)})})();
 (function(){const a=W(1280,842),b=W(1280,912),zc=(a[1]+b[1])/2,len=b[1]-a[1],x0=a[0];[-1,1].forEach(sd=>{const x=x0+sd*4.55;box(.16,.28,len,'#d9d6cf',x,.75,zc,scene);box(.22,.2,len,'#b9b5aa',x,0,zc,scene);
     for(let i=0;i<=10;i++){const z=a[1]+len*i/10;box(.2,.95,.2,'#d9d6cf',x,0,z,scene);if(i%2===0){cyl(.07,.09,3.4,'#cfd3d6',x+sd*.3,0,z,scene,6);const l=new T.Mesh(new T.SphereGeometry(.22,8,6),new T.MeshBasicMaterial({color:'#fff3c4'}));l.position.set(x+sd*.3,3.5,z);scene.add(l)}}});})();
 // Gate: tall name pillar and stone gate posts either side of the boulevard
@@ -1132,7 +1211,7 @@ const TREES=[];   // every tree crown, so the walking camera can hide the ones t
   const inPoly=(p,P)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>p[1])!==(b[1]>p[1])&&p[0]<(b[0]-a[0])*(p[1]-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
   const dseg=(p,a,b)=>{const dx=b[0]-a[0],dz=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dz)/(dx*dx+dz*dz)));return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dz*t)};
   const keep=[...SPOTS.map(s=>({c:W(s.p[0],s.p[1]),r:s.id==='lake'?12:s.id==='qing'?10:13})),
-    ...[[1280,578,16],[1226,430,10],[1226,455,10],[1226,480,10],[1244,455,9],[1126,430,10],[1148,430,10],[1170,430,10],[1126,460,10],[1148,460,10],[1170,460,10],[1148,480,6],[1100,490,7],[1105,742,8],[1120,742,8],[1136,742,8],[1152,742,8],[1160,742,8],[1178,735,7],[1178,715,7],[1178,700,6],[1016,812,8],[1036,812,8],[1056,812,8],[1076,812,8],[1096,812,8],[1020,834,8],[1040,834,8],[1060,834,8],[1080,834,8],[1028,856,8],[1048,856,8],[1068,856,8],[1090,856,6],[1322,490,9],[1322,522,9],[1368,490,9],[1368,522,9],[1349,546,6],[1294,468,4.5],[1310,468,4.5],[1326,468,4.5],[1342,468,4.5],[1358,468,4.5],[1374,468,4.5],[1388,468,4.5],[1305,722,9],[1322,722,9],[1340,722,9],[1358,722,9],[1374,722,8],[1334,763,14],[1226,762,14],[1204,752,9],[1204,772,9],[1248,752,9],[1248,772,9],[1312,752,9],[1312,772,9],[1356,752,9],[1356,772,9],[1450,690,13],[1450,734,13],[1436,712,10],[1213,578,5],[1218,554,4],[1218,602,4],[1180,886,13],[1146,884,7],[1232,880,10],[1380,872,10],[1330,876,12],[1207,838,18],[1175,817,9],[1240,817,9],[1175,853,7],[1118,582,13],[1280,1011,14],[1312,972,6],[1328,980,6],[1343,992,6],[1354,1006,6],[1330,1004,9],[1346,1022,8],[1320,1020,8],[1248,972,6],[1232,980,6],[1217,992,6],[1206,1006,6],[1230,1004,9],[1214,1022,8],[1240,1020,8],[1298,662,9],[1284,645,7],[1284,680,7],[1450,464,9],[1430,494,8],[1474,494,8],[1496,480,12],[1496,505,10],[1537,455,12],[1537,480,12],[1537,508,11],[1568,465,12],[1568,495,12],[1568,436,8],[1318,701,6],[1298,710,6],[1584,486,14],[1345,578,22],[1352,655,8],[898,495,18],[869,729,10],[895,724,10],[920,719,10],[852,664,8],[870,660,8],[887,657,8],[923,634,8],[927,650,8],[950,725,6],[944,699,5],[1064,700,23],[1032,716,9],[1003,700,7],[1003,720,7],[1003,740,7],[1052,532,9],[1004,536,7],[790,652,9],[772,652,10],[755,650,9],[760,672,10],[782,676,10],[793,690,6],[775,694,6],[1035,462,12],[1330,875,10],[1360,430,6],[928,572,5],[862,577,4],[752,425,9],[797,415,7],[650,492,9],[786,562,8],[790,724,7],[1155,740,9],[1004,748,5],[1084,438,5],[1024,428,7],[946,546,3],[993,676,3],[1010,672,5],[808,634,4],[1585,440,10],[1125,418,7],[1205,880,5],[1126,956,5],[960,838,5],[640,490,6],[1300,240,7],[1338,827,8]].map(a=>({c:W(a[0],a[1]),r:a[2]*K}))];
+    ...[[1280,578,16],[1116,422,7],[1116,434,7],[1116,446,7],[1116,458,7],[1116,470,7],[1116,482,7],[1116,494,7],[1128,422,7],[1128,434,7],[1128,446,7],[1128,458,7],[1128,470,7],[1128,482,7],[1128,494,7],[1140,422,7],[1140,434,7],[1140,446,7],[1140,458,7],[1140,470,7],[1140,482,7],[1140,494,7],[1152,422,7],[1152,434,7],[1152,446,7],[1152,458,7],[1152,470,7],[1152,482,7],[1152,494,7],[1164,422,7],[1164,434,7],[1164,446,7],[1164,458,7],[1164,470,7],[1164,482,7],[1164,494,7],[1176,422,7],[1176,434,7],[1176,446,7],[1176,458,7],[1176,470,7],[1176,482,7],[1176,494,7],[1188,422,7],[1188,434,7],[1188,446,7],[1188,458,7],[1188,470,7],[1188,482,7],[1188,494,7],[1200,422,7],[1200,434,7],[1200,446,7],[1200,458,7],[1200,470,7],[1200,482,7],[1200,494,7],[1212,422,7],[1212,434,7],[1212,446,7],[1212,458,7],[1212,470,7],[1212,482,7],[1212,494,7],[1224,422,7],[1224,434,7],[1224,446,7],[1224,458,7],[1224,470,7],[1224,482,7],[1224,494,7],[1236,422,7],[1236,434,7],[1236,446,7],[1236,458,7],[1236,470,7],[1236,482,7],[1236,494,7],[1248,422,7],[1248,434,7],[1248,446,7],[1248,458,7],[1248,470,7],[1248,482,7],[1248,494,7],[1260,422,7],[1260,434,7],[1260,446,7],[1260,458,7],[1260,470,7],[1260,482,7],[1260,494,7],[1300,428,9],[1300,458,9],[1322,428,9],[1344,428,9],[1344,458,9],[1322,458,9],[1310,443,7],[1330,443,7],[1373,455,11],[1371,427,9],[1496,440,8],[1496,453,8],[1496,466,8],[1496,479,8],[1496,492,8],[1496,505,8],[1496,518,8],[1538,472,9],[1560,472,9],[1538,496,9],[1560,496,9],[1549,484,10],[1584,470,6],[1584,482,6],[1584,494,6],[1582,502,5],[1534,520,6],[1546,520,6],[1558,520,6],[1570,520,6],[1588,518,6],[1606,518,6],[1412,700,8],[1412,724,8],[1500,700,8],[1500,724,8],[1430,676,6],[1480,676,6],[1430,748,6],[1480,748,6],[1190,452,8],[1200,452,8],[1195,465,6],[1474,712,7],[1484,705,6],[1484,720,6],[1262,666,5],[1226,430,10],[1226,455,10],[1226,480,10],[1244,455,9],[1126,430,10],[1148,430,10],[1170,430,10],[1126,460,10],[1148,460,10],[1170,460,10],[1148,480,6],[1100,490,7],[1105,742,8],[1120,742,8],[1136,742,8],[1152,742,8],[1160,742,8],[1178,735,7],[1178,715,7],[1178,700,6],[1016,812,8],[1036,812,8],[1056,812,8],[1076,812,8],[1096,812,8],[1020,834,8],[1040,834,8],[1060,834,8],[1080,834,8],[1028,856,8],[1048,856,8],[1068,856,8],[1090,856,6],[1322,490,9],[1322,522,9],[1368,490,9],[1368,522,9],[1349,546,6],[1294,468,4.5],[1310,468,4.5],[1326,468,4.5],[1342,468,4.5],[1358,468,4.5],[1374,468,4.5],[1388,468,4.5],[1305,722,9],[1322,722,9],[1340,722,9],[1358,722,9],[1374,722,8],[1334,763,14],[1226,762,14],[1204,752,9],[1204,772,9],[1248,752,9],[1248,772,9],[1312,752,9],[1312,772,9],[1356,752,9],[1356,772,9],[1450,690,13],[1450,734,13],[1436,712,10],[1213,578,5],[1218,554,4],[1218,602,4],[1180,886,13],[1146,884,7],[1232,880,10],[1380,872,10],[1330,876,12],[1207,838,18],[1175,817,9],[1240,817,9],[1175,853,7],[1118,582,13],[1280,1011,14],[1312,972,6],[1328,980,6],[1343,992,6],[1354,1006,6],[1330,1004,9],[1346,1022,8],[1320,1020,8],[1248,972,6],[1232,980,6],[1217,992,6],[1206,1006,6],[1230,1004,9],[1214,1022,8],[1240,1020,8],[1298,662,9],[1284,645,7],[1284,680,7],[1450,464,9],[1430,494,8],[1474,494,8],[1496,480,12],[1496,505,10],[1537,455,12],[1537,480,12],[1537,508,11],[1568,465,12],[1568,495,12],[1568,436,8],[1318,701,6],[1298,710,6],[1584,486,14],[1345,578,22],[1352,655,8],[898,495,18],[869,729,10],[895,724,10],[920,719,10],[852,664,8],[870,660,8],[887,657,8],[923,634,8],[927,650,8],[950,725,6],[944,699,5],[1064,700,23],[1032,716,9],[1003,700,7],[1003,720,7],[1003,740,7],[1052,532,9],[1004,536,7],[790,652,9],[772,652,10],[755,650,9],[760,672,10],[782,676,10],[793,690,6],[775,694,6],[1035,462,12],[1330,875,10],[1360,430,6],[928,572,5],[862,577,4],[752,425,9],[797,415,7],[650,492,9],[786,562,8],[790,724,7],[1155,740,9],[1004,748,5],[1084,438,5],[1024,428,7],[946,546,3],[993,676,3],[1010,672,5],[808,634,4],[1585,440,10],[1125,418,7],[1205,880,5],[1126,956,5],[960,838,5],[640,490,6],[1300,240,7],[1338,827,8]].map(a=>({c:W(a[0],a[1]),r:a[2]*K}))];
   const ok=p=>keep.every(k=>Math.hypot(p[0]-k.c[0],p[1]-k.c[1])>k.r)&&R.every(r=>{for(let i=0;i<r.pts.length-1;i++)if(dseg(p,r.pts[i],r.pts[i+1])<r.w/2+(r.car?3:1.3))return false;return true});
   const out=[];let tries=0;
   while(out.length<1150&&tries++<26000){const hill=out.length>720;const p=hill?[W(1100,0)[0]+rnd()*195,W(0,100)[1]+rnd()*110]:[-225+rnd()*450,-180+rnd()*350];
@@ -1216,7 +1295,7 @@ const keys={},joy={x:0,y:0};
 function frontOf(s){if(s.stand){const p=W(s.stand[0],s.stand[1]),q=W(s.look[0],s.look[1]);return{x:p[0],z:p[1],yaw:Math.atan2(p[0]-q[0],p[1]-q[1])}}   // spots with their own viewpoint (the lake: on the bank, looking at the road bridge)
   const r=groups[s.id].rotation.y;let fx=Math.sin(r),fz=Math.cos(r);if(s.id==='gate'){fx=0;fz=1}if(s.id==='lake'){fx=-.2;fz=-1}if(s.id==='gym'){fx=-1;fz=.15}if(s.id==='fount'){fx=0;fz=1}const dmin=s.id==='act'?13:0;   // Activity Center: stand out on the forecourt, clear of the entrance canopy
   let d=s.id==='gate'?7:4;for(let i=0;i<60&&blocked(s.x+fx*d,s.z+fz*d);i++)d+=1;d+=4.5;d=Math.max(d,dmin);for(let i=0;i<20&&blocked(s.x+fx*d,s.z+fz*d);i++)d+=1;return{x:s.x+fx*d,z:s.z+fz*d,yaw:Math.atan2(fx,fz)}}
-function teleport(s){const f=frontOf(s);me.x=f.x;me.z=f.z;me.yaw=f.yaw;me.pitch=.42;me.shot=s.shot||null;me.tDrag=0;me.face=s.look?f.yaw+Math.PI:Math.atan2(s.x-me.x,s.z-me.z);me.dist=Math.max(me.dist,17)}
+function teleport(s){const f=frontOf(s);me.x=f.x;me.z=f.z;me.yaw=f.yaw;me.pitch=.3;me.shot=s.shot||null;me.tDrag=0;me.face=s.look?f.yaw+Math.PI:Math.atan2(s.x-me.x,s.z-me.z);me.dist=Math.max(me.dist,17)}
 /* walking network: every campus road, path and plaza link, sampled into nodes; used for click-to-walk and tours */
 const NAV=[],ADJ=[];
 (function(){const own=[],add=(pts,id)=>{let prev=-1;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));
@@ -1237,7 +1316,7 @@ function goTo(x,z,cb){for(let i=0;i<30&&blocked(x,z);i++){const d=Math.hypot(me.
   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=i?0:1.5;t<L&&n<800;t+=1.7){o.position.set(a[0]+(b[0]-a[0])*t/L,.22,a[1]+(b[1]-a[1])*t/L);o.updateMatrix();pathDots.setMatrixAt(n++,o.matrix)}}
   pathDots.count=n;pathDots.instanceMatrix.needsUpdate=true;pin.position.set(x,0,z);pin.visible=true;$('whint').classList.add('off')}
 function stopNav(done){const n=nav;nav=null;pathDots.count=0;pin.visible=false;$('going').style.display='none';if(done&&n&&n.cb)n.cb()}
-function faceSpot(s0){const s=s0.look?(q=>({x:q[0],z:q[1],h:s0.h}))(W(s0.look[0],s0.look[1])):s0;me.shot=s0.shot||null;me.face=Math.atan2(s.x-me.x,s.z-me.z);hero.rotation.y=me.face;me.dist=Math.max(17,Math.min(32,s.h*1.3+9));me.pitch=.33;me.tDrag=0;
+function faceSpot(s0){const s=s0.look?(q=>({x:q[0],z:q[1],h:s0.h}))(W(s0.look[0],s0.look[1])):s0;me.shot=s0.shot||null;me.face=Math.atan2(s.x-me.x,s.z-me.z);hero.rotation.y=me.face;me.dist=Math.max(17,Math.min(32,s.h*1.3+9));me.pitch=.24;me.tDrag=0;
   // stand the camera behind the visitor; if another building is in the way there, swing round to the nearest side that is clear so the stop is still in view
   const y0=Math.atan2(me.x-s.x,me.z-s.z),cp=Math.cos(me.pitch);let best=y0,bh=-1;for(const o of[0,.45,-.45,.85,-.85,1.2,-1.2]){const y=y0+o,h=camBlocked([me.x+Math.sin(y)*me.dist*cp,1.6+me.dist*Math.sin(me.pitch),me.z+Math.cos(y)*me.dist*cp]);if(h>bh+.02){bh=h;best=y}if(h>=1)break}me.yawT=best}   // camera pulls back behind the visitor far enough to take in the whole building
 function travel(id){const s=SPOTS.find(s=>s.id===id),f=frontOf(s);closeCard();closeList();if(nav)stopNav(false);
@@ -1277,8 +1356,8 @@ function walkStep(dt){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.Arr
   hero.position.set(me.x,.05,me.z);hero.rotation.y=me.face;
   const w=stage.clientWidth,h=stage.clientHeight;
   // follow camera: stays behind and above the visitor; a few seconds after a drag it eases back to the standard angle, it rises over any building that comes between it and the visitor, and trees or passers-by in the way are hidden
-  me.pitch=Math.max(.2,Math.min(1.15,me.pitch));me.dist=Math.max(8,Math.min(45,me.dist));
-  if(!ptrs.size&&performance.now()-(me.tDrag||0)>2600){const P0=cur?.33:.5;me.pitch+=(P0-me.pitch)*Math.min(1,dt*1.4);if(!cur&&me.dist<12)me.dist+=(14-me.dist)*Math.min(1,dt*1.2)}
+  me.pitch=Math.max(.08,Math.min(1.15,me.pitch));me.dist=Math.max(8,Math.min(45,me.dist));
+  if(!ptrs.size&&performance.now()-(me.tDrag||0)>2600){const P0=cur?.24:.3;me.pitch+=(P0-me.pitch)*Math.min(1,dt*1.4);if(!cur&&me.dist<12)me.dist+=(14-me.dist)*Math.min(1,dt*1.2)}
   const place=(pt,ds)=>{const cp=Math.cos(pt);return[me.x+Math.sin(me.yaw)*ds*cp,1.6+ds*Math.sin(pt),me.z+Math.cos(me.yaw)*ds*cp]};
   // spring arm: if a building stands between the camera and the visitor, the camera comes in to just this side of it (and looks down more steeply the closer it gets) instead of staying behind or on top of the building
   if(me.arm==null){me.arm=1;me.pb=0}let pbW=0,hit=camBlocked(place(me.pitch,me.dist));
@@ -1387,7 +1466,7 @@ el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);ptrs.set
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),a:Math.atan2(b.y-a.y,b.x-a.x)}}});
 el.addEventListener('pointermove',e=>{const p=ptrs.get(e.pointerId);if(!p){hover(e);return}
   const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;moved+=Math.abs(dx)+Math.abs(dy);userTouched=true;
-  if(walk){if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);me.dist=Math.max(8,Math.min(45,me.dist*pinch.d/d));pinch.d=d;return}me.tDrag=performance.now();me.shot=null;me.yaw-=dx*.0045;me.pitch=Math.max(.2,Math.min(1.15,me.pitch+dy*.0025));return}
+  if(walk){if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);me.dist=Math.max(8,Math.min(45,me.dist*pinch.d/d));pinch.d=d;return}me.tDrag=performance.now();me.shot=null;me.yaw-=dx*.0045;me.pitch=Math.max(.08,Math.min(1.15,me.pitch+dy*.0025));return}
   if(ptrs.size===2){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y),an=Math.atan2(b.y-a.y,b.x-a.x);goal.dist*=pinch.d/d;goal.az-=an-pinch.a;pinch={d,a:an}}
   else if(p.b===2||p.sh){goal.az-=dx*.006;goal.pol-=dy*.004}
   else{const k=goal.dist*.00125*(innerWidth<720?1.5:1),c=Math.cos(goal.az),s=Math.sin(goal.az);goal.x-=(dx*c+dy*s/Math.cos(goal.pol)*.8)*k;goal.z-=(-dx*s+dy*c/Math.cos(goal.pol)*.8)*k}
@@ -1440,6 +1519,7 @@ function photosOf(id){return tourPh(id).concat(PHOTOS[id]||[])}
 function renderCard(){if(!cur)return;const s=SPOTS.find(s=>s.id===cur),u=UI[lang],ph=photosOf(s.id);if(gi>=ph.length)gi=0;
   $('card').style.setProperty('--cat',CATS[s.cat].c);$('ccat').textContent=CATS[s.cat][lang];$('ccat').style.background=CATS[s.cat].c;
   $('cname').textContent=s[lang];$('csub').textContent=lang==='zh'?s.en:s.zh;$('ctxt').textContent=lang==='zh'?s.tz:s.te;
+  {let d=$('cdept');if(!d){d=document.createElement('div');d.id='cdept';$('ctxt').parentNode.insertBefore(d,$('ctxt').nextSibling)}const t=lang==='zh'?s.dz:s.de;d.style.display=t?'':'none';d.textContent=t||''}
   {const nt=tourNote(s.id);let n=$('cnote');if(!n){n=document.createElement('div');n.id='cnote';$('ctxt').parentNode.insertBefore(n,$('ctxt'))}n.style.display=nt?'':'none';n.textContent=nt||''}
   const ri=ROUTE.indexOf(s.id);$('cstop').textContent=routeOn&&ri>=0?TOURS[tourI][lang]+' · '+(ri+1)+' / '+ROUTE.length:'';$('fgo').textContent=u.go;$('fgo').style.display=walk?'none':'';tourCtl();
   $('gimg').src=ph[gi]||'';$('gimg').alt=s[lang];const many=ph.length>1;$('gp').style.display=$('gn').style.display=$('gcount').style.display=many?'':'none';$('gcount').textContent=(gi+1)+' / '+ph.length;
@@ -1475,7 +1555,7 @@ function narrateFrom(){if(routeOn&&walk&&cur&&ROUTE.includes(cur)){narrate(cur);
 function markRoute(){$('btnRoute').textContent=UI[lang][routeOn?'routeEnd':'route'];$('btnGuide').style.display=routeOn?'none':'';
   SPOTS.forEach(s=>{const i=ROUTE.indexOf(s.id);s.el.classList.toggle('onroute',routeOn&&i>=0);s.el.classList.toggle('dim',routeOn&&i<0);s.el.querySelector('.num').textContent=i+1});measure()}
 function startTour(i){tourI=i;ROUTE=TOURS[i].stops;routeOn=true;closeTours();closeCard();markRoute();if(!walk)toggleWalk();if(nav)stopNav(false);
-  me.x=W(1222,1025)[0];me.z=W(1222,1025)[1];me.yaw=-.9;me.pitch=.45;me.dist=19;me.face=Math.PI/2;gd.x=me.x+3;gd.z=me.z-1;try{synth&&synth.resume()}catch(e){}visit(ROUTE[0])}
+  me.x=W(1222,1025)[0];me.z=W(1222,1025)[1];me.yaw=-.9;me.pitch=.3;me.dist=19;me.face=Math.PI/2;gd.x=me.x+3;gd.z=me.z-1;try{synth&&synth.resume()}catch(e){}visit(ROUTE[0])}
 function endTour(){routeOn=false;stopSay();gsay('');if(nav)stopNav(false);markRoute();renderCard()}
 function closeTours(){$('tours').classList.remove('open')}
 function buildTours(){const T_=$('tours');T_.innerHTML='<div class="phead"><b></b><button class="x" aria-label="關閉 Close">✕</button></div><p style="margin:0 4px 12px;font-size:13.5px;line-height:1.6;color:var(--muted)"></p>';T_.querySelector('b').textContent=UI[lang].tours;T_.querySelector('.x').addEventListener('click',closeTours);T_.children[1].textContent=UI[lang].tourNote;TOURS.forEach((t,i)=>{const b=document.createElement('button');b.className='tour';

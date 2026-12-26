@@ -18,7 +18,7 @@ const keys={},joy={x:0,y:0};
 function frontOf(s){if(s.stand){const p=W(s.stand[0],s.stand[1]),q=W(s.look[0],s.look[1]);return{x:p[0],z:p[1],yaw:Math.atan2(p[0]-q[0],p[1]-q[1])}}   // spots with their own viewpoint (the lake: on the bank, looking at the road bridge)
   const r=groups[s.id].rotation.y;let fx=Math.sin(r),fz=Math.cos(r);if(s.id==='gate'){fx=0;fz=1}if(s.id==='lake'){fx=-.2;fz=-1}if(s.id==='gym'){fx=-1;fz=.15}if(s.id==='fount'){fx=0;fz=1}const dmin=s.id==='act'?13:0;   // Activity Center: stand out on the forecourt, clear of the entrance canopy
   let d=s.id==='gate'?7:4;for(let i=0;i<60&&blocked(s.x+fx*d,s.z+fz*d);i++)d+=1;d+=4.5;d=Math.max(d,dmin);for(let i=0;i<20&&blocked(s.x+fx*d,s.z+fz*d);i++)d+=1;return{x:s.x+fx*d,z:s.z+fz*d,yaw:Math.atan2(fx,fz)}}
-function teleport(s){const f=frontOf(s);me.x=f.x;me.z=f.z;me.yaw=f.yaw;me.pitch=.42;me.shot=s.shot||null;me.tDrag=0;me.face=s.look?f.yaw+Math.PI:Math.atan2(s.x-me.x,s.z-me.z);me.dist=Math.max(me.dist,17)}
+function teleport(s){const f=frontOf(s);me.x=f.x;me.z=f.z;me.yaw=f.yaw;me.pitch=.3;me.shot=s.shot||null;me.tDrag=0;me.face=s.look?f.yaw+Math.PI:Math.atan2(s.x-me.x,s.z-me.z);me.dist=Math.max(me.dist,17)}
 /* walking network: every campus road, path and plaza link, sampled into nodes; used for click-to-walk and tours */
 const NAV=[],ADJ=[];
 (function(){const own=[],add=(pts,id)=>{let prev=-1;for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/4));
@@ -39,7 +39,7 @@ function goTo(x,z,cb){for(let i=0;i<30&&blocked(x,z);i++){const d=Math.hypot(me.
   for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]);for(let t=i?0:1.5;t<L&&n<800;t+=1.7){o.position.set(a[0]+(b[0]-a[0])*t/L,.22,a[1]+(b[1]-a[1])*t/L);o.updateMatrix();pathDots.setMatrixAt(n++,o.matrix)}}
   pathDots.count=n;pathDots.instanceMatrix.needsUpdate=true;pin.position.set(x,0,z);pin.visible=true;$('whint').classList.add('off')}
 function stopNav(done){const n=nav;nav=null;pathDots.count=0;pin.visible=false;$('going').style.display='none';if(done&&n&&n.cb)n.cb()}
-function faceSpot(s0){const s=s0.look?(q=>({x:q[0],z:q[1],h:s0.h}))(W(s0.look[0],s0.look[1])):s0;me.shot=s0.shot||null;me.face=Math.atan2(s.x-me.x,s.z-me.z);hero.rotation.y=me.face;me.dist=Math.max(17,Math.min(32,s.h*1.3+9));me.pitch=.33;me.tDrag=0;
+function faceSpot(s0){const s=s0.look?(q=>({x:q[0],z:q[1],h:s0.h}))(W(s0.look[0],s0.look[1])):s0;me.shot=s0.shot||null;me.face=Math.atan2(s.x-me.x,s.z-me.z);hero.rotation.y=me.face;me.dist=Math.max(17,Math.min(32,s.h*1.3+9));me.pitch=.24;me.tDrag=0;
   // stand the camera behind the visitor; if another building is in the way there, swing round to the nearest side that is clear so the stop is still in view
   const y0=Math.atan2(me.x-s.x,me.z-s.z),cp=Math.cos(me.pitch);let best=y0,bh=-1;for(const o of[0,.45,-.45,.85,-.85,1.2,-1.2]){const y=y0+o,h=camBlocked([me.x+Math.sin(y)*me.dist*cp,1.6+me.dist*Math.sin(me.pitch),me.z+Math.cos(y)*me.dist*cp]);if(h>bh+.02){bh=h;best=y}if(h>=1)break}me.yawT=best}   // camera pulls back behind the visitor far enough to take in the whole building
 function travel(id){const s=SPOTS.find(s=>s.id===id),f=frontOf(s);closeCard();closeList();if(nav)stopNav(false);
@@ -79,8 +79,8 @@ function walkStep(dt){const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.Arr
   hero.position.set(me.x,.05,me.z);hero.rotation.y=me.face;
   const w=stage.clientWidth,h=stage.clientHeight;
   // follow camera: stays behind and above the visitor; a few seconds after a drag it eases back to the standard angle, it rises over any building that comes between it and the visitor, and trees or passers-by in the way are hidden
-  me.pitch=Math.max(.2,Math.min(1.15,me.pitch));me.dist=Math.max(8,Math.min(45,me.dist));
-  if(!ptrs.size&&performance.now()-(me.tDrag||0)>2600){const P0=cur?.33:.5;me.pitch+=(P0-me.pitch)*Math.min(1,dt*1.4);if(!cur&&me.dist<12)me.dist+=(14-me.dist)*Math.min(1,dt*1.2)}
+  me.pitch=Math.max(.08,Math.min(1.15,me.pitch));me.dist=Math.max(8,Math.min(45,me.dist));
+  if(!ptrs.size&&performance.now()-(me.tDrag||0)>2600){const P0=cur?.24:.3;me.pitch+=(P0-me.pitch)*Math.min(1,dt*1.4);if(!cur&&me.dist<12)me.dist+=(14-me.dist)*Math.min(1,dt*1.2)}
   const place=(pt,ds)=>{const cp=Math.cos(pt);return[me.x+Math.sin(me.yaw)*ds*cp,1.6+ds*Math.sin(pt),me.z+Math.cos(me.yaw)*ds*cp]};
   // spring arm: if a building stands between the camera and the visitor, the camera comes in to just this side of it (and looks down more steeply the closer it gets) instead of staying behind or on top of the building
   if(me.arm==null){me.arm=1;me.pb=0}let pbW=0,hit=camBlocked(place(me.pitch,me.dist));

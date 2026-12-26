@@ -14,6 +14,7 @@ function photosOf(id){return tourPh(id).concat(PHOTOS[id]||[])}
 function renderCard(){if(!cur)return;const s=SPOTS.find(s=>s.id===cur),u=UI[lang],ph=photosOf(s.id);if(gi>=ph.length)gi=0;
   $('card').style.setProperty('--cat',CATS[s.cat].c);$('ccat').textContent=CATS[s.cat][lang];$('ccat').style.background=CATS[s.cat].c;
   $('cname').textContent=s[lang];$('csub').textContent=lang==='zh'?s.en:s.zh;$('ctxt').textContent=lang==='zh'?s.tz:s.te;
+  {let d=$('cdept');if(!d){d=document.createElement('div');d.id='cdept';$('ctxt').parentNode.insertBefore(d,$('ctxt').nextSibling)}const t=lang==='zh'?s.dz:s.de;d.style.display=t?'':'none';d.textContent=t||''}
   {const nt=tourNote(s.id);let n=$('cnote');if(!n){n=document.createElement('div');n.id='cnote';$('ctxt').parentNode.insertBefore(n,$('ctxt'))}n.style.display=nt?'':'none';n.textContent=nt||''}
   const ri=ROUTE.indexOf(s.id);$('cstop').textContent=routeOn&&ri>=0?TOURS[tourI][lang]+' · '+(ri+1)+' / '+ROUTE.length:'';$('fgo').textContent=u.go;$('fgo').style.display=walk?'none':'';tourCtl();
   $('gimg').src=ph[gi]||'';$('gimg').alt=s[lang];const many=ph.length>1;$('gp').style.display=$('gn').style.display=$('gcount').style.display=many?'':'none';$('gcount').textContent=(gi+1)+' / '+ph.length;
@@ -49,7 +50,7 @@ function narrateFrom(){if(routeOn&&walk&&cur&&ROUTE.includes(cur)){narrate(cur);
 function markRoute(){$('btnRoute').textContent=UI[lang][routeOn?'routeEnd':'route'];$('btnGuide').style.display=routeOn?'none':'';
   SPOTS.forEach(s=>{const i=ROUTE.indexOf(s.id);s.el.classList.toggle('onroute',routeOn&&i>=0);s.el.classList.toggle('dim',routeOn&&i<0);s.el.querySelector('.num').textContent=i+1});measure()}
 function startTour(i){tourI=i;ROUTE=TOURS[i].stops;routeOn=true;closeTours();closeCard();markRoute();if(!walk)toggleWalk();if(nav)stopNav(false);
-  me.x=W(1222,1025)[0];me.z=W(1222,1025)[1];me.yaw=-.9;me.pitch=.45;me.dist=19;me.face=Math.PI/2;gd.x=me.x+3;gd.z=me.z-1;try{synth&&synth.resume()}catch(e){}visit(ROUTE[0])}
+  me.x=W(1222,1025)[0];me.z=W(1222,1025)[1];me.yaw=-.9;me.pitch=.3;me.dist=19;me.face=Math.PI/2;gd.x=me.x+3;gd.z=me.z-1;try{synth&&synth.resume()}catch(e){}visit(ROUTE[0])}
 function endTour(){routeOn=false;stopSay();gsay('');if(nav)stopNav(false);markRoute();renderCard()}
 function closeTours(){$('tours').classList.remove('open')}
 function buildTours(){const T_=$('tours');T_.innerHTML='<div class="phead"><b></b><button class="x" aria-label="關閉 Close">✕</button></div><p style="margin:0 4px 12px;font-size:13.5px;line-height:1.6;color:var(--muted)"></p>';T_.querySelector('b').textContent=UI[lang].tours;T_.querySelector('.x').addEventListener('click',closeTours);T_.children[1].textContent=UI[lang].tourNote;TOURS.forEach((t,i)=>{const b=document.createElement('button');b.className='tour';

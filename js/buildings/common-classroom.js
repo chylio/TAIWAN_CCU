@@ -1,4 +1,4 @@
-// Common Classroom: U-shaped court block with orange pitched roofs
+// Common Classroom: U-shaped court block with orange pitched roofs (roofscape after the satellite view)
 (function(){const g=G('common',0),BR='#b96e52',BR2='#a85f47',ST='#dcd3c3',RF='#cd6a50',RF2='#bf5f47',WH='#f3efe8',GLS='#46545d',F=1.25;
   const cvs=(fn,w=64,h=64)=>{const t=document.createElement('canvas');t.width=w;t.height=h;fn(t.getContext('2d'));const x=new T.CanvasTexture(t);x.wrapS=x.wrapT=T.RepeatWrapping;return x};
   const bricks=(x,c)=>{x.fillStyle=c;x.fillRect(0,0,64,64);x.fillStyle='rgba(60,20,10,.10)';for(let r=0;r<8;r++){x.fillRect(0,r*8+7,64,1);for(let k=0;k<4;k++)x.fillRect(k*16+(r%2?8:0),r*8,1,7)}x.fillStyle=ST;x.fillRect(0,0,64,5);x.fillStyle='rgba(0,0,0,.12)';x.fillRect(0,5,64,1)};
@@ -19,16 +19,17 @@
   let h;
   h=mass(6,6.5,-6.5,5.25,4,BR,'e');skirt(6.3,6.8,-6.5,h,5.25,1,.6);ac(-7.3,h+1.1,5.2);front(4.2,-6.5,h-1.3,8.55);
   h=mass(3.5,5.5,-11.25,6.5,3);box(3.3,.14,3.6,WH,-11.25,h,5.6,g);parapet(3.5,3.6,-11.25,h,5.5);shed(3.7,2.2,-11.25,h+.42,8.3,.42);(()=>{const sp=new T.Mesh(new T.BoxGeometry(1.5,.08,1.1),M('#39527e'));sp.position.set(-11.4,h+.4,5.4);sp.rotation.x=.35;g.add(sp)})();
-  h=mass(7,10,-8.5,-3,4,BR,'e');box(7,.9,10,BR,-8.5,h,-3,g);parapet(7,3.6,-8.5,h+.9,-6.2);skirt(7.3,6,-8.5,h+.9,-1,1,.62);ac(-9.3,h+2,-1);box(2.6,2.4,2.6,BR2,-6.6,h,-6.3,g);box(2.8,.2,2.8,'#5a5f5c',-6.6,h+2.4,-6.3,g);box(3.4,.25,3,'#8fa890',-10,h+.9,-6.4,g);
-  h=mass(3,5,-11.5,-3.5,3);box(2.8,.12,4.8,'#8fa890',-11.5,h,-3.5,g);parapet(3,5,-11.5,h,-3.5);
-  h=mass(10,5.5,0,-6.25,4,BR,'s');parapet(10,5.5,0,h,-6.25);box(9.6,.12,5,'#8fa890',0,h,-6.25,g);mass(4.6,1,0,-3.3,4,BR2,'s');box(4.6,.5,1,BR2,0,4*F+.2,-3.3,g);front(4.6,0,4*F-.6,-2.78);gable(5,1.4,5.2,RF2,0,4*F+.62,-5.6,g);
+  h=mass(7,10,-8.5,-3,4,BR,'e');box(7,.9,10,BR,-8.5,h,-3,g);parapet(7,3.8,-8.5,h+.9,.1);skirt(7.3,6.2,-8.5,h+.9,-4.9,1,.62);ac(-9.3,h+2,-4.9);box(2.8,1.6,2.8,BR2,-6.5,h+.9,.3,g);box(3,.2,3,'#5a5f5c',-6.5,h+2.5,.3,g);skirt(3,3,-10.3,h+.9,.3,.8,.3,RF2);
+  h=mass(3,5,-11.5,-3.5,3);box(2.8,.12,4.8,'#7f8581',-11.5,h,-3.5,g);parapet(3,5,-11.5,h,-3.5);skirt(1.9,1.9,-11.9,h,-5,.6,.3,RF2);
+  h=mass(10,5.5,0,-6.25,4,BR,'s');parapet(10,5.5,0,h,-6.25);box(9.6,.12,5,'#7f8581',0,h,-6.25,g);cyl(.75,.75,.35,'#cfcabd',1.2,h,-6.6,g,14);(()=>{const d=new T.Mesh(new T.SphereGeometry(.7,14,8,0,Math.PI*2,0,Math.PI/2),M('#e3ded1'));d.position.set(1.2,h+.35,-6.6);g.add(d)})();mass(4.6,1,0,-3.3,4,BR2,'s');box(4.6,.5,1,BR2,0,4*F+.2,-3.3,g);front(4.6,0,4*F-.6,-2.78);gable(5,1.4,2.6,RF2,0,4*F+.62,-4.3,g);
   [-3.4,3.4].forEach(x=>{box(1.8,1.6,1.8,BR2,x,h,-7.6,g);box(2,.18,2,'#5a5f5c',x,h+1.6,-7.6,g)});
   h=mass(7,7,7,3.5,4,BR,'w');skirt(7.3,7.3,7,h,3.5,1,.6);ac(6.2,h+1.1,3.4);front(4.4,7,h-1.3,7.05);box(2.2,1.3,2.2,BR2,5.2,h+.9,1.8,g);box(2.4,.3,2.4,RF,5.2,h+2.2,1.8,g);
-  h=mass(6.5,9,7.75,-4.5,4,BR,'w');box(6.5,1,9,BR,7.75,h,-4.5,g);box(6.2,.14,8.7,WH,7.75,h+1,-4.5,g);parapet(6.5,9,7.75,h+1,-4.5);skirt(4.6,4,6.4,h+1,-6.6,1,.55);box(2.6,2,2.6,BR2,9.4,h+1,-2,g);box(2.8,.2,2.8,'#5a5f5c',9.4,h+3,-2,g);shed(3.2,2.6,10.2,h+1.6,-6.4,0,-.4);ac(7.2,h+1.15,-3,2);
+  h=mass(6.5,9,7.75,-4.5,4,BR,'w');box(6.5,1,9,BR,7.75,h,-4.5,g);box(6.2,.14,8.7,WH,7.75,h+1,-4.5,g);parapet(6.5,9,7.75,h+1,-4.5);skirt(6.2,4.6,7.75,h+1,-6.6,1,.55);box(2.2,.3,2.2,'#5a5f5c',6.8,h+1.05,-1.9,g);box(2.6,2,2.6,BR2,9.4,h+1,-2,g);skirt(2.9,2.9,9.4,h+3,-2,.8,.25,RF2);ac(7.2,h+1.15,-3,2);
   h=mass(2.6,7.5,11.8,1.75,3);box(2.4,.14,5.4,WH,11.8,h,.8,g);parapet(2.6,5.4,11.8,h,.7);shed(2.8,2.3,11.8,h+.45,4.6,.42);
+  h=mass(3.4,5.6,12.7,-5.6,3);box(3.2,.14,5.4,'#8fc48a',12.7,h,-5.6,g);parapet(3.4,5.6,12.7,h,-5.6);skirt(1.9,2.2,13.3,h,-7.2,.7,.3,RF2);
   [[-9.5,8.5],[-3.5,8.5]].forEach(p=>pil(p[0],p[1],4*F));[[3.5,7],[10.5,7]].forEach(p=>pil(p[0],p[1],4*F));bal(-8.6,8.8,1.4);bal(-4.4,8.8,1.4);bal(4.5,7.3,1.5);bal(9.5,7.3,1.5);
   h=mass(2.4,2.4,-4.2,.8,3,BR,'e');parapet(2.4,2.4,-4.2,h,.8);box(2,.12,2,'#8fa890',-4.2,h,.8,g);h=mass(2,2.4,4.4,-1.2,3,BR,'w');parapet(2,2.4,4.4,h,-1.2);box(1.6,.12,2,'#8fa890',4.4,h,-1.2,g);
-  tank(-7.4,4*F+2.1,-.2);tank(-6.3,4*F+2.1,-.2);tank(8.6,4*F+1.3,-6.2);tank(6.6,4*F+1.3,-1.4);
+  tank(-7.4,4*F+2.1,-4.2);tank(-6.3,4*F+2.1,-4.2);tank(8.6,4*F+1.3,-6.2);tank(6.6,4*F+1.3,-1.4);
   [[-6.5,9.3,4.6],[7.6,7.9,4.2],[-11.3,9.7,2.8]].forEach(q=>{box(q[2],.55,.6,'#4c9a44',q[0],0,q[1],g);box(q[2]-.3,.2,.5,'#63b356',q[0],.5,q[1],g)});
   // low entrance pavilion beside the east wing with its gabled porch on brick columns, and the link to the west wing
   h=mass(4.6,4.2,1.2,5.6,2);skirt(5,4.6,1.2,h,5.6,1.15,.25,RF2);
@@ -41,7 +42,8 @@
   // chequered forecourt, planted court between the wings with its round table, and side doors towards the library
   (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#8f9189';x.fillRect(0,0,64,64);x.fillStyle='#e4dfd3';x.fillRect(5,5,54,54);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(6,3);
     const p=new T.Mesh(new T.PlaneGeometry(9,4.5),new T.MeshLambertMaterial({map:tx}));p.rotation.x=-Math.PI/2;p.position.set(1.6,.085,14.4);p.receiveShadow=true;g.add(p)})();
-  box(6.6,.08,6.6,'#d9d2c4',0,.02,.2,g).castShadow=false;disc(2.1,'#84c76a',-1,.11,-.4,g);cyl(.7,.7,.12,WH,1.6,.7,.9,g,14);cyl(.1,.1,.7,WH,1.6,0,.9,g,6);
-  [[-1.6,-.9,1.5],[.2,1.8,1.2],[-2.4,1.6,1.1]].forEach(p=>{cyl(.15,.2,1.8,'#6b5138',p[0],0,p[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(p[2],0),M('#3f8f48'));t.position.set(p[0],2.7,p[1]);t.castShadow=true;g.add(t)});
+  (()=>{const t=document.createElement('canvas');t.width=t.height=64;const x=t.getContext('2d');x.fillStyle='#8f9189';x.fillRect(0,0,64,64);x.fillStyle='#ddd6c8';x.fillRect(5,5,54,54);const tx=new T.CanvasTexture(t);tx.wrapS=tx.wrapT=T.RepeatWrapping;tx.repeat.set(5,5);const p=new T.Mesh(new T.PlaneGeometry(6.6,6.6),new T.MeshLambertMaterial({map:tx}));p.rotation.x=-Math.PI/2;p.position.set(0,.09,.2);p.receiveShadow=true;g.add(p)})();
+  [[-.9,-1.6],[.6,-.7],[2.2,1]].forEach(p=>{cyl(.06,.06,1.9,'#8d8a84',p[0],0,p[1],g,6);cyl(.12,.85,.35,WH,p[0],1.75,p[1],g,12);cyl(.5,.5,.08,'#cfc8bb',p[0],.62,p[1],g,10)});
+  [[-2.2,2.4,1.3],[.3,2.9,1.1],[-2.6,.2,1],[2.6,-1.6,.9]].forEach(p=>{cyl(.15,.2,1.8,'#6b5138',p[0],0,p[1],g,6);const t=new T.Mesh(new T.IcosahedronGeometry(p[2],0),M('#3f8f48'));t.position.set(p[0],2.7,p[1]);t.castShadow=true;g.add(t)});
   [[-12.1,-3.5],[-13.1,6.5]].forEach(p=>{box(.9,.2,2.4,ST,p[0]-.3,2.4,p[1],g);box(.14,2.1,1.5,'#2f3b44',p[0]+.02,.1,p[1],g)});
   [[6.4,11.2],[-4,11.4]].forEach(p=>{box(1.3,.4,1.3,'#b9756a',p[0],0,p[1],g);cyl(.18,.24,2.2,'#6b5138',p[0],.4,p[1],g,7);const t=new T.Mesh(new T.IcosahedronGeometry(1.6,0),M('#4f9f45'));t.position.set(p[0],3.6,p[1]);t.castShadow=true;g.add(t)})})();
